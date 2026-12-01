@@ -10,7 +10,7 @@
 - Discord is optional: support, updates, buyers chat. Buyers type `/claim <purchase code>` in get-access to get the Buyer role. Lost keys: "Get my key" in the downloads channel, or support email.
 - Requirement: Chrome on a desktop or laptop. Say so before purchase (hero, price card, FAQ).
 - Refunds: Stripe refunds or disputes revoke the purchase code and Buyer role (bot/src/purchase.js). Refund wording and Draft labels on legal pages are the owner's decision; do not change them without asking.
-- Domain: https://gethevoid.com (Cloudflare). Discord invite: https://discord.gg/DbBtK3ny2 (`LINKS.discord`).
+- Domain: https://gethevoid.com (Cloudflare). Discord invite: https://discord.gg/gethevoid (`LINKS.discord`).
 - Support email (to set up): support@gethevoid.com.
 - Not affiliated with TradingView, Tradovate, any prop firm or data provider. Keep the full disclaimer in the footer (see reference/v2-home.template.html).
 
