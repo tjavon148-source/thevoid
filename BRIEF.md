@@ -15,20 +15,19 @@
 - Not affiliated with TradingView, Tradovate, any prop firm or data provider. Keep the full disclaimer in the footer (see reference/v2-home.template.html).
 
 ## Brand
-- Black and red. Tokens: bg #050305, bg-2 #0d0709, ink #f3eeee, muted #a99ca0, red #e0102a, red-hot #ff3b47, red-deep #5c000f, line #2b161b.
-- Fonts: Bricolage Grotesque (display, variable wdth/wght), Instrument Sans (body), DM Mono (price and small data labels only).
-- Signature: the "O" of VOID is a live WebGL black hole (see the shader in reference/v2-home.template.html). Keep it. Everything else stays quieter than the hero.
-- Logo: assets/brand/mark.svg (red ring cut by a V). Share image: assets/brand/og.png.
+- Reworked December 2026 (owner's pick, "Onyx"). Near-black with ivory; green and red only mean up and down. Tokens: bg #08090b, solid #14171a, ink #f3f3f0, muted #a4aaad, button #f2ede1, win #4fd6a0, loss #f3737c. All of them live at the top of public/css/site.css.
+- Font: Instrument Sans everywhere, 400, 500 and 600.
+- Signature: candles falling on the left and climbing on the right, in the V of the logo, at several depths of focus. No space or galaxy theme: the owner dropped the black hole and the stars as too childish. Do not bring back stars, floating dots or heavy zooming.
+- Logo: assets/brand/mark.svg (red ring cut by a V). On the site the mark is drawn in ivory (src/partials/header.html); the red one stays the browser tab and extension icon. Share image: public/og.png.
 
 ## What exists
 - The live site is built from src/ and public/ (see README.md). reference/v2-home.template.html is the original single-page site (hero black hole, pinned dashboard reveal with three highlight beats, trade and vault split rows, toolbox list, how-to-get-it, FAQ, footer). It has `{{DASH}}`, `{{TRADE}}`, `{{VAULT}}` image placeholders; the real images are in assets/screens/. Port it, do not copy it blindly: improve structure and performance.
-- Libraries already proven: GSAP 3.12.5 + ScrollTrigger, Lenis 1.1.13. Add Three.js or OGL only where it earns its weight.
 
 ## Goal
 Turn the single page into a small, genuinely impressive product site that sells a $15 download to traders arriving from TikTok on phones. Highest priority is trust and clarity; effects serve the product, never hide it.
 
 ## Site map
-1. **Home**: cinematic story. Hero black hole, then a scroll-driven sequence (chart goes dark, journal rises, numbers assemble, vault locks). One claim and one visual per beat. Pinned dashboard reveal stays. Clear Buy CTA near the top and again after the story.
+1. **Home**: candle valley and headline, a moving strip of sample trades, then one tilted journal window that stands up and walks through Import, Review, Improve. Then features, price, questions. Buy button near the top, in the price section and at the end.
 2. **Live demo** (/demo): clickable replica of dashboard, trades list, trade detail and vault lock screen, running on built-in sample data. No real extension code, no network calls. Click a day, open a trade, switch Today/Week/Month. Label "Sample data". This is the key conversion feature.
 3. **Setup** (/setup): public install guide. Steps: get your key (thanks page), install from the Chrome Web Store (button on the thanks page), pin the extension, open TradingView and activate the key, import Orders CSV, first settings (time zone, fee per contract, risk limits). Say to back up before updating.
 4. **Changelog** (/changelog): honest, short entries. Start with 0.1.0.
@@ -37,8 +36,8 @@ Turn the single page into a small, genuinely impressive product site that sells 
 7. **Thanks** (/thanks/, noindex): key, purchase code, Chrome Web Store button, optional Discord.
 
 ## Visual and motion
-- Smooth scroll (Lenis), scroll storytelling (GSAP), subtle 3D tilt on screenshots, page transitions between routes, numbers counting up and an equity curve that draws itself in the demo.
-- Optional: a Three.js/OGL object (the logo ring or floating dashboard) reacting to the cursor.
+- Hand-written scroll motion in public/js/home.js, no libraries. One big camera-style move only (the window standing up).
+- Never animate a blur radius: it makes scrolling stutter. Fade between a sharp and a soft copy instead.
 - No autoplay audio. Respect prefers-reduced-motion everywhere (static fallback). Phones get a lighter version (lower DPR, fewer effects, no pin if it hurts usability).
 
 ## Technical
@@ -52,7 +51,7 @@ Turn the single page into a small, genuinely impressive product site that sells 
 ## Quality gates (check before every deploy)
 - No console errors on desktop and a 390px phone viewport; no horizontal overflow.
 - Lighthouse mobile: Performance 85+, Accessibility 95+, SEO 95+ (report actual numbers).
-- Screenshot every page at 1440 and 390 and look at them. Check text over the WebGL hero stays readable.
+- Screenshot every page at 1440 and 390 and look at them. Check text over the candles stays readable.
 - Links: Buy buttons go to the Stripe Payment Link; Discord buttons go to the invite. No Chrome Web Store link outside /thanks/.
 - Copy: no earnings claims, no fake social proof, disclaimer present.
 

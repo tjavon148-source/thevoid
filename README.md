@@ -8,7 +8,6 @@ Assets are in `assets/`, the current single-page version is in `reference/`.
 - `tools/shoot.py` takes desktop and phone screenshots; `tools/interact.py` clicks through the demo.
 
 ## Motion
-- `public/js/motion.js` is a small scroll engine on the Web Animations API (no GSAP). Timelines are scrubbed by scroll on wide screens and played once on phones; reduced motion shows final states.
-- `public/js/home.js`: hero fall into the black hole, screenshot reveals, buy bar. `public/js/story.js`: the four-chapter walkthrough (sample data).
-- `public/js/hole.js` exposes `window.HOLE.fall(0..1)`. Add `?gl=force` to a URL to render the shader on software WebGL (screenshots only).
-- GSAP and ScrollTrigger stay in `public/vendor` but are no longer loaded.
+- `public/js/home.js` draws the candles, fills in the sample month and moves the journal window with the scroll. It sleeps when nothing moves; reduced motion shows finished screens.
+- `public/js/site.js` runs on every page: buy and Discord links, and the phone menu.
+- The black-hole version (before December 2026) is in git history, last at commit `23e56cb`.

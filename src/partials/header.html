@@ -1,16 +1,13 @@
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="The Void, home">
-      <svg viewBox="0 0 1024 1024" aria-hidden="true"><circle cx="512" cy="512" r="340" fill="none" stroke="#e0102a" stroke-width="64"/><path d="M313 140 L512 690 L711 140" fill="none" stroke="#050305" stroke-width="190" stroke-linejoin="round"/><path d="M313 140 L512 690 L711 140" fill="none" stroke="#ff3b47" stroke-width="84" stroke-linejoin="miter"/></svg>
-      The Void
-    </a>
-    <nav class="nav-links" aria-label="Main">
-      <a class="opt" href="/demo/" {{cur:demo}}>Live demo</a>
-      <a class="opt" href="/setup/" {{cur:setup}}>Setup</a>
-      <a class="opt" href="/changelog/" {{cur:changelog}}>Changelog</a>
-      <a class="btn ghost small js-discord" href="/#get">Discord</a>
-      <a class="btn primary small js-buy" href="/#get">Get it</a>
-    </nav>
-  </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><mask id="cut" maskUnits="userSpaceOnUse" x="140" y="90" width="744" height="800"><rect x="140" y="90" width="744" height="800" fill="#fff"/><path d="M313 140 L512 690 L711 140" fill="none" stroke="#000" stroke-width="118" stroke-linejoin="round"/></mask><symbol id="v" viewBox="140 100 744 780"><circle cx="512" cy="512" r="338" fill="none" stroke="currentColor" stroke-width="42" mask="url(#cut)"/><path d="M313 140 L512 690 L711 140" fill="none" stroke="currentColor" stroke-width="60" stroke-miterlimit="10"/></symbol></defs></svg>
+<header class="nav glass">
+  <a class="brand" href="/" aria-label="The Void, home"><svg class="mark" aria-hidden="true"><use href="#v"/></svg>The Void</a>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><i></i><i></i></button>
+  <nav class="links" id="links" aria-label="Main">
+    <a href="/demo/" {{cur:demo}}>Live demo</a>
+    <a href="/setup/" {{cur:setup}}>Setup</a>
+    <a href="/changelog/" {{cur:changelog}}>Changelog</a>
+    <a class="js-discord" href="/#get">Discord</a>
+  </nav>
+  <a class="btn primary js-buy" href="/#get">Get it &middot; $15</a>
 </header>
