@@ -87,6 +87,22 @@
   new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); if (!calm) fetchClip(0); } }, { rootMargin: "400px 0px" }).observe(reel);
   new IntersectionObserver(es => { seen = es[es.length - 1].intersectionRatio >= .5; if (seen) run(); else rest(); }, { threshold: [0, .5] }).observe(track);
 
+  /* ---------- the top bar slides away on the way down, once the cards would pass under it, and comes back on the way up. Over the highlights it stays away both ways. ---------- */
+  const nav = $(".nav"), menu = $("#menu"), cards = $(".duo"), scenery = $("#film");
+  let from = scrollY;
+  const bar = () => {
+    const y = scrollY, edge = nav.offsetTop + nav.offsetHeight + 12, r = scenery.getBoundingClientRect(), over = r.top < edge && r.bottom > edge;
+    if (cards.getBoundingClientRect().top > edge) nav.classList.remove("away");
+    else if (menu.getAttribute("aria-expanded") === "true") return;
+    else if (over) nav.classList.add("away");
+    else if (Math.abs(y - from) > 6) nav.classList.toggle("away", y > from);
+    else return;
+    from = y;
+  };
+  addEventListener("scroll", bar, { passive: true });
+  nav.addEventListener("focusin", () => nav.classList.remove("away"));   // reaching it with the keyboard brings it back
+  bar();
+
   /* ---------- sample weeks: the same made-up month as the live demo's style ---------- */
   const DAYS = { 2: [84, -26], 3: [-72, -64, -48], 4: [112], 5: [56], 6: [112, -28], 9: [144], 10: [152, 72], 11: [80, -24], 12: [312, 198, 58], 13: [108], 16: [96, -24, -32], 17: [200], 18: [-36], 19: [188, 120], 20: [-80, 90] };
   const WEEKS = [[16, 17, 18, 19, 20], [9, 10, 11, 12, 13], [2, 3, 4, 5, 6]], total = d => sum(DAYS[d]);

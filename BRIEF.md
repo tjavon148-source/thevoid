@@ -37,6 +37,7 @@ Turn the single page into a small, genuinely impressive product site that sells 
 
 ## Visual and motion
 - Highlights (owner's pick, December 2026: "how Apple would do it", not a video player). Four silent clips on the page's own background, no frame around them. The words are real page text, never part of the picture. A clip loads only when the section is close, plays only while it is on screen, then moves on to the next; dots jump, one button pauses or replays. Finished stills show instead with reduced motion, data saver, no JavaScript, a clip that fails, or an iPhone that refuses to autoplay (Low Power Mode).
+- The top bar on the homepage slides away on the way down and comes back on the way up. Over the highlights it stays away in both directions, so nothing covers a scene.
 - The film opens in a window of its own with sound, only when someone asks for it.
 - Keep the visible note that the scenes and the film show versions still in development until the released Journal matches them, and keep "Fictional trades" next to them.
 - Never animate a blur radius: it makes scrolling stutter. Fade between a sharp and a soft copy instead.

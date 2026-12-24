@@ -31,6 +31,10 @@
 .foot .btn{height:47px;padding:0 20px;font-size:15px;gap:10px}
 .moving{text-align:center;margin-top:30px}
 
+/* the top bar steps aside past the first screen (home.js decides when) */
+.nav{transition:transform .42s cubic-bezier(.32,.72,.24,1)}
+.nav.away{transform:translate(-50%,calc(-100% - 80px))}
+
 /* highlights: four silent scenes on the page's own background, and the film in a window of its own */
 .film{--w:max(560px,min(100vw,1640px,(100svh - 128px)*16/9));padding:clamp(76px,12svh,120px) 0 20px}
 .film-hd{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:clamp(20px,4svh,40px)}
