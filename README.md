@@ -8,6 +8,6 @@ Assets are in `assets/`, the current single-page version is in `reference/`.
 - `tools/shoot.py` takes desktop and phone screenshots; `tools/interact.py` clicks through the demo.
 
 ## Motion
-- `public/js/home.js` draws the candles, fills in the sample month and moves the journal window with the scroll. It sleeps when nothing moves; reduced motion shows finished screens.
+- `public/js/home.js` starts the showcase film and fills in the small sample pictures. Without it the film shows the browser's own controls.
 - `public/js/site.js` runs on every page: buy and Discord links, and the phone menu.
-- The black-hole version (before December 2026) is in git history, last at commit `23e56cb`.
+- Older homepages are in git history: the candle valley with the scrolling journal window at `c230876`, the black hole at `23e56cb`.

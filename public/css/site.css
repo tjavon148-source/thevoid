@@ -41,13 +41,16 @@ h2{font-size:clamp(2rem,3.5vw,3.25rem)}
 
 /* header */
 .nav{position:fixed;z-index:50;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(1296px,100% - 32px);height:62px;display:flex;align-items:center;gap:6px;padding:0 10px 0 20px;border-radius:16px;view-transition-name:nav}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;text-decoration:none}
+.brand{white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;text-decoration:none}
 .mark{width:28px;height:28px;color:var(--acc);display:block;flex:none}
 .links{display:flex;align-items:center;gap:6px;margin-left:auto}
 .links a{padding:9px 13px;border-radius:9px;font-size:15px;font-weight:500;color:var(--mut);text-decoration:none;transition:color .2s}
 .links a:hover,.links a[aria-current]{color:var(--ink)}
 .links a[aria-current]{background:var(--cell)}
 .nav .btn{height:42px;padding:0 18px;font-size:15px;border-radius:10px;margin-left:8px}
+.nav .watch{border-color:rgba(255,255,255,.21);color:var(--ink)}.nav .watch:hover{border-color:var(--mut)}
+.watch svg{width:10px;height:12px;margin-right:10px;fill:currentColor}
+@media (max-width:1180px){.nav .watch{display:none}}
 .menu{display:none;position:relative;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--cell)}
 .menu i{position:absolute;left:12px;right:12px;top:19px;height:1.7px;border-radius:2px;background:var(--ink);transform:translateY(-3.5px);transition:transform .35s var(--ease)}
 .menu i+i{transform:translateY(3.5px)}
@@ -112,3 +115,4 @@ footer .legal{max-width:none;text-wrap:pretty}
   @view-transition{navigation:none}
   *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
 }
+@media (max-width:350px){.nav .btn{padding:0 10px;font-size:14px}}
