@@ -54,7 +54,7 @@
 .live .say{opacity:0;transition:opacity .5s}.live .now .say{opacity:1}
 kbd{display:inline-block;min-width:1.7em;padding:.12em .5em .16em;border-radius:6px;border:1px solid rgba(255,255,255,.24);border-bottom-width:2px;background:#171a1e;color:var(--ink);font:500 .88em/1.35 "Instrument Sans",system-ui,sans-serif;text-align:center}
 .ctl{position:sticky;z-index:2;bottom:22px;display:flex;justify-content:center;gap:12px;width:max-content;margin:14px auto 0}
-.dots,.toggle{height:52px;border-radius:26px;background:rgba(33,36,41,.94);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 14px 34px -10px var(--shadow)}
+.film .dots,.toggle{height:52px;border-radius:26px;background:rgba(33,36,41,.94);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 14px 34px -10px var(--shadow)}
 .film .dots{display:flex;align-items:center;gap:0;margin:0;padding:0 14px}
 .dots button{position:relative;height:52px;padding:0 9px;border-radius:14px}.dots button:focus-visible{outline-offset:-7px}
 .film .dots i{display:block;position:relative;overflow:hidden;width:9px;height:9px;border:0;border-radius:5px;background:#838a92;transition:width .55s var(--ease),background-color .3s}
@@ -152,7 +152,7 @@ kbd{display:inline-block;min-width:1.7em;padding:.12em .5em .16em;border-radius:
   .duo{grid-template-columns:1fr;gap:22px;margin-top:28px}.panel{padding:22px 18px}.art{height:158px;margin:14px -18px 0;padding-top:10px}.foot{padding-top:17px}.foot strong{font-size:18.5px}.foot .btn{height:46px;padding:0 12px;font-size:14.5px;gap:7px}.foot p{font-size:14px;white-space:nowrap}
   .film{--w:min(100vw,(100svh - 210px)*.8,620px);padding:68px 0 10px}.film-hd{display:block;margin-bottom:30px}.see{margin-top:14px;font-size:17.5px}.see svg{width:28px;height:28px}
   .clip{aspect-ratio:4/5}.say{position:static;padding:0 20px;min-height:104px;display:grid;align-content:end;margin-bottom:6px}.say h3{font-size:27px}.say p{margin:8px auto 0;font-size:15.5px;max-width:36ch;text-wrap:balance}
-  .ctl{bottom:16px;margin-top:10px}.dots,.toggle,.dots button{height:48px}.toggle{width:48px}
+  .ctl{bottom:16px;margin-top:10px}.film .dots,.toggle,.dots button{height:48px}.toggle{width:48px}
   .rest{padding:80px 0 10px}.hd{display:block;margin-bottom:34px}.hd .sub{margin-top:14px}.hd .btn{width:100%}.flow{margin-bottom:40px!important}.grid{grid-template-columns:1fr}.w7,.w5,.w4,.w3{grid-column:auto}
   .cell{min-height:0;padding:22px 18px 0}.vis{padding:22px 0!important}.share{margin:22px 0 20px!important;padding:18px!important}.share>b{font-size:38px}.vault{padding:34px 0!important}
   .weeks{gap:7px}.weeks div{padding:9px}.weeks svg{height:44px}.weeks b{font-size:16px}
