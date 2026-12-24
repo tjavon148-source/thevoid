@@ -27,17 +27,20 @@
 Turn the single page into a small, genuinely impressive product site that sells a $15 download to traders arriving from TikTok on phones. Highest priority is trust and clarity; effects serve the product, never hide it.
 
 ## Site map
-1. **Home** ("Editions", owner's pick, December 2026): two cards, The Void Journal (Chrome, $15 once, on sale) and The Void Terminal (Windows, monthly, preview only). Then the highlights (four silent scenes, with the 44-second showcase film behind "Watch the film"), the Journal's features, its price, the Terminal preview with a comparison table, and questions. Every buy button is for the Journal. Terminal has no download or checkout until the owner says so.
+1. **Home** ("Editions", owner's pick, December 2026): two cards, The Void Journal (Chrome, $15 once, on sale) and The Void Terminal (Windows, monthly, preview only), each linking to its own page. Then the highlights (four silent scenes, with the 44-second showcase film behind "Watch the film") and one last buy button. Old links to homepage sections (/#journal, /#terminal, /#compare, /#support, /#get) go to the right place on the product pages.
+   - **Journal** (/journal/): scenes, features, price (#get) and questions (#support). Keep the note that the scenes show a version still in development until the released Journal matches them.
+   - **Terminal** (/terminal/): scenes, four feature cards and the comparison table (#compare). Preview only: no buy button, download or checkout for Terminal.
+   - **Top bar** (owner's pick, December 2026): "Products" opens both products side by side. Every buy button on the site is for the Journal.
 2. **Live demo** (/demo): clickable replica of dashboard, trades list, trade detail and vault lock screen, running on built-in sample data. No real extension code, no network calls. Click a day, open a trade, switch Today/Week/Month. Label "Sample data". This is the key conversion feature.
 3. **Setup** (/setup): public install guide. Steps: get your key (thanks page), install from the Chrome Web Store (button on the thanks page), pin the extension, open TradingView and activate the key, import Orders CSV, first settings (time zone, fee per contract, risk limits). Say to back up before updating.
 4. **Changelog** (/changelog): honest, short entries. Start with 0.1.0.
 5. **Legal**: /terms, /privacy, /refunds (drafts; flag as needing the owner's lawyer review before launch). Privacy: the site uses cookieless analytics only.
-6. **Pricing/Buy section** on Home: $15 one time, what is included, desktop Chrome requirement, refund line, FAQ, Stripe checkout button.
+6. **Pricing/Buy section** on the Journal page: $15 one time, what is included, desktop Chrome requirement, refund line, FAQ, Stripe checkout button.
 7. **Thanks** (/thanks/, noindex): key, purchase code, Chrome Web Store button, optional Discord.
 
 ## Visual and motion
 - Highlights (owner's pick, December 2026: "how Apple would do it", not a video player). Four silent clips on the page's own background, no frame around them. The words are real page text, never part of the picture. A clip loads only when the section is close, plays only while it is on screen, then moves on to the next; dots jump, one button pauses or replays. Finished stills show instead with reduced motion, data saver, no JavaScript, a clip that fails, or an iPhone that refuses to autoplay (Low Power Mode).
-- The top bar on the homepage slides away on the way down and comes back on the way up. Over the highlights it stays away in both directions, so nothing covers a scene.
+- The top bar on the homepage and product pages slides away on the way down and comes back on the way up. Over the homepage highlights it stays away in both directions, so nothing covers a scene.
 - The film opens in a window of its own with sound, only when someone asks for it.
 - Keep the visible note that the scenes and the film show versions still in development until the released Journal matches them, and keep "Fictional trades" next to them.
 - Never animate a blur radius: it makes scrolling stutter. Fade between a sharp and a soft copy instead.

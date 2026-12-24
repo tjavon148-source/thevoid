@@ -1,15 +1,30 @@
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><mask id="cut" maskUnits="userSpaceOnUse" x="140" y="90" width="744" height="800"><rect x="140" y="90" width="744" height="800" fill="#fff"/><path d="M313 140 L512 690 L711 140" fill="none" stroke="#000" stroke-width="118" stroke-linejoin="round"/></mask><symbol id="v" viewBox="140 100 744 780"><circle cx="512" cy="512" r="338" fill="none" stroke="currentColor" stroke-width="42" mask="url(#cut)"/><path d="M313 140 L512 690 L711 140" fill="none" stroke="currentColor" stroke-width="60" stroke-miterlimit="10"/></symbol></defs></svg>
 <header class="nav glass">
-  <a class="brand" href="/" aria-label="The Void, home"><svg class="mark" aria-hidden="true"><use href="#v"/></svg>The Void</a>
-  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><i></i><i></i></button>
-  <nav class="links" id="links" aria-label="Main">
-    <a href="/#journal">Journal</a>
-    <a href="/#terminal">Terminal</a>
-    <a href="/#compare">Compare</a>
-    <a href="/demo/" {{cur:demo}}>Live demo</a>
-    <a href="/#support">Support</a>
-  </nav>
-  <a class="btn watch js-watch" href="/#film"><svg class="tri" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z"/></svg>Watch showcase</a>
-  <a class="btn primary js-buy" href="/#get">Get Journal &middot; $15</a>
+  <div class="nav-bar">
+    <a class="brand" href="/" aria-label="The Void, home"><svg class="mark" aria-hidden="true"><use href="#v"/></svg>The Void</a>
+    <nav class="links" aria-label="Main">
+      <button class="prod" type="button" aria-expanded="false" aria-controls="shelf">Products<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+      <a href="/demo/" {{cur:demo}}>Live demo</a>
+      <a href="/journal/#support">Support</a>
+    </nav>
+    <a class="btn watch js-watch" href="/#film"><svg class="tri" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z"/></svg>Watch showcase</a>
+    {{buy}}
+    <button class="menu" type="button" aria-expanded="false" aria-controls="shelf" aria-label="Menu"><i></i><i></i></button>
+  </div>
+  <div class="shelf" id="shelf"><div class="shelf-in">
+    <div class="shelf-two">
+      <a class="item" href="/journal/" {{cur:journal}}>
+        <span class="st on">Chrome &middot; Available now</span><b>The Void Journal</b><span class="what">Review trades and tag setups without leaving TradingView.</span><span class="go">$15 once <i aria-hidden="true">&rarr;</i></span>
+        <picture><source media="(max-width:800px)" srcset="/film/menu-journal-phone.webp" width="396" height="306"><img src="/film/menu-journal.webp" width="1296" height="516" alt="" loading="lazy" fetchpriority="low" decoding="async"></picture>
+      </a>
+      <a class="item" href="/terminal/" {{cur:terminal}}>
+        <span class="st">Windows &middot; In preview</span><b>The Void Terminal</b><span class="what">Your plan and rules in the session. Trades save from Tradovate.</span><span class="go">Monthly, not for sale yet <i aria-hidden="true">&rarr;</i></span>
+        <picture><source media="(max-width:800px)" srcset="/film/menu-terminal-phone.webp" width="396" height="306"><img src="/film/menu-terminal.webp" width="1296" height="516" alt="" loading="lazy" fetchpriority="low" decoding="async"></picture>
+      </a>
+    </div>
+    <div class="shelf-end"><span>Same journal, two ways to use it.</span><a href="/terminal/#compare">Compare the two <i aria-hidden="true">&rarr;</i></a></div>
+    <div class="shelf-more"><a href="/demo/">Live demo</a><a href="/journal/#support">Support</a><a class="js-watch" href="/#film">Watch showcase</a></div>
+  </div></div>
 </header>
+<div class="nav-dim"></div>

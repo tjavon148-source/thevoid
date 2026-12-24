@@ -10,15 +10,17 @@ read = lambda p: p.read_text(encoding="utf-8")
 write = lambda p, text: p.write_bytes(text.encode("utf-8"))
 if out.exists(): shutil.rmtree(out)
 shutil.copytree(root / "public", out)
-header, footer = read(src / "partials/header.html"), read(src / "partials/footer.html")
+header, footer, cinema = (read(src / "partials" / n) for n in ("header.html", "footer.html", "cinema.html"))
+BUY = '<a class="btn primary js-buy" href="/journal/#get">Get Journal &middot; $15</a>'
+PREVIEW = '<span class="state">Terminal is in preview</span>'   # nothing to buy on the Terminal page
 sitemap = []
 for f in sorted((src / "pages").glob("*.html")):
     raw = read(f)
     meta = dict(re.findall(r"<!--\s*(\w+):\s*(.*?)\s*-->", raw.split("-->\n\n", 1)[0] + "-->"))
     body = re.sub(r"^(<!--.*?-->\s*)+", "", raw, flags=re.S)
     name, path = f.stem, meta.get("path", "/")
-    h = header
-    for k in ("demo", "setup", "changelog"):
+    h = header.replace("{{buy}}", PREVIEW if meta.get("nav") == "terminal" else BUY)
+    for k in ("journal", "terminal", "demo", "setup", "changelog"):
         h = h.replace("{{cur:%s}}" % k, 'aria-current="page"' if meta.get("nav") == k else "")
     canon = BASE + path
     head = f'''<!doctype html>
@@ -44,7 +46,7 @@ for f in sorted((src / "pages").glob("*.html")):
 </head>
 <body>
 '''
-    body = body.replace("{{header}}", h).replace("{{footer}}", footer)
+    body = body.replace("{{header}}", h).replace("{{footer}}", footer).replace("{{cinema}}", cinema)
     page = head + body + "\n</body>\n</html>\n"
     dest = out / ("index.html" if path == "/" else path.strip("/") if path.endswith(".html") else path.strip("/") + "/index.html")
     dest.parent.mkdir(parents=True, exist_ok=True); write(dest, page)

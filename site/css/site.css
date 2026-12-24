@@ -40,21 +40,44 @@ h2{font-size:clamp(2rem,3.5vw,3.25rem)}
 .glass{background:linear-gradient(155deg,var(--glass-1),var(--glass-2));border:1px solid var(--glass-edge);border-radius:20px;-webkit-backdrop-filter:blur(26px) saturate(1.3);backdrop-filter:blur(26px) saturate(1.3);box-shadow:inset 0 1px 0 var(--glass-top),0 50px 90px -36px var(--shadow),0 12px 26px -16px var(--shadow)}
 
 /* header */
-.nav{position:fixed;z-index:50;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(1296px,100% - 32px);height:62px;display:flex;align-items:center;gap:6px;padding:0 10px 0 20px;border-radius:16px;view-transition-name:nav}
+.nav{position:fixed;z-index:50;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(1296px,100% - 32px);overflow:hidden;border-radius:16px;view-transition-name:nav;transition:background-color .3s}
+.nav-bar{height:60px;display:flex;align-items:center;gap:6px;padding:0 10px 0 20px}
 .brand{white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;text-decoration:none}
 .mark{width:28px;height:28px;color:var(--acc);display:block;flex:none}
 .links{display:flex;align-items:center;gap:6px;margin-left:auto}
-.links a{padding:9px 13px;border-radius:9px;font-size:15px;font-weight:500;color:var(--mut);text-decoration:none;transition:color .2s}
-.links a:hover,.links a[aria-current]{color:var(--ink)}
+.links a,.prod{padding:9px 13px;border-radius:9px;font-size:15px;font-weight:500;color:var(--mut);text-decoration:none;transition:color .2s}
+.links a:hover,.links a[aria-current],.prod:hover,.prod[aria-expanded=true]{color:var(--ink)}
 .links a[aria-current]{background:var(--cell)}
 .nav .btn{height:42px;padding:0 18px;font-size:15px;border-radius:10px;margin-left:8px}
 .nav .watch{border-color:rgba(255,255,255,.21);color:var(--ink)}.nav .watch:hover{border-color:var(--mut)}
-.watch svg{width:10px;height:12px;margin-right:10px;fill:currentColor}
+.nav-bar .watch svg{width:10px;height:12px;margin-right:10px;fill:currentColor}
 @media (max-width:1180px){.nav .watch{display:none}}
 .menu{display:none;position:relative;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--cell)}
 .menu i{position:absolute;left:12px;right:12px;top:19px;height:1.7px;border-radius:2px;background:var(--ink);transform:translateY(-3.5px);transition:transform .35s var(--ease)}
 .menu i+i{transform:translateY(3.5px)}
 .menu[aria-expanded=true] i{transform:rotate(45deg)}.menu[aria-expanded=true] i+i{transform:rotate(-45deg)}
+
+/* the top bar opens into the two products */
+.prod{display:flex;align-items:center;gap:8px}
+.prod svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s var(--ease)}.prod[aria-expanded=true] svg{transform:rotate(180deg)}
+.state{display:inline-flex;align-items:center;height:42px;padding:0 14px;margin-left:8px;font-size:15px;white-space:nowrap}.state,.st{color:var(--mut)}
+.state::before,.st::before{content:"";flex:none;width:7px;height:7px;margin-right:9px;border-radius:50%;border:1.5px solid var(--mut)}.st.on::before{background:var(--win);border-color:var(--win)}
+.nav.open{background-color:#0d1012}
+.shelf{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s var(--ease),visibility 0s .5s}
+.open .shelf{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+.shelf-in{min-height:0;overflow:hidden;opacity:0;transition:opacity .25s}.open .shelf-in{opacity:1;transition:opacity .45s .06s}
+.shelf-two{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.item{position:relative;display:block;height:396px;padding:28px 32px;overflow:hidden;text-decoration:none}.item+.item{border-left:1px solid var(--line)}
+.item:focus-visible{outline-offset:-4px;border-radius:12px}
+.item b{display:block;margin-top:10px;font-size:30px;font-weight:500;letter-spacing:-.036em;line-height:1.1}
+.st{display:flex;align-items:center;font-size:14px}.what{display:block;margin-top:8px;font-size:16px;color:var(--mut)}
+.go{position:absolute;right:28px;top:27px;font-size:16px;font-weight:500}.item i,.shelf-end i{display:inline-block;font-style:normal;margin-left:5px;transition:transform .35s var(--ease)}.item:hover i,.shelf-end a:hover i{transform:translateX(4px)}
+.item img{position:absolute;left:0;top:138px;width:100%;height:258px;object-fit:cover;object-position:top;mix-blend-mode:lighten;transition:transform .7s var(--ease)}.item:hover img{transform:scale(1.02)}
+.shelf-end{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 32px;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}.shelf-end a{color:var(--ink);font-weight:500;text-decoration:none;padding:8px 0}
+.shelf-more{display:none}
+.nav-dim{position:fixed;inset:0;z-index:40;background:rgba(4,5,6,.62);opacity:0;pointer-events:none;transition:opacity .4s}.nav.open+.nav-dim{opacity:1;pointer-events:auto}
+html:not(.js) .nav:is(:hover,:focus-within) .shelf{grid-template-rows:1fr;visibility:visible;transition-delay:0s}html:not(.js) .nav:is(:hover,:focus-within){background-color:#0d1012}html:not(.js) .nav:is(:hover,:focus-within) .shelf-in{opacity:1}
+@media (max-width:1000px) and (min-width:801px){.item{padding:24px 22px}.item b{font-size:25px}.go{position:static;display:block;margin-top:8px;font-size:15px}.what{display:none}.shelf-end{padding:0 22px}}
 
 /* footer */
 footer{border-top:1px solid var(--line);padding:44px 0 60px;color:var(--mut);font-size:14px}
@@ -97,12 +120,14 @@ footer .legal{max-width:none;text-wrap:pretty}
   :root{--gutter:20px}
   html{scroll-padding-top:84px}
   body{font-size:16.5px}h2{font-size:2.05rem}
-  .nav{top:calc(10px + env(safe-area-inset-top,0px));width:calc(100% - 20px);height:58px;padding:0 8px 0 14px}
+  .nav{top:calc(10px + env(safe-area-inset-top,0px));width:calc(100% - 20px)}.nav-bar{height:56px;padding:0 8px 0 14px}
   .nav .btn{margin-left:auto;padding:0 15px}
-  .menu{display:block;order:1}   /* first in the page order, so Tab goes from the button into the open menu */
-  .links{position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:8px;border-radius:16px;border:1px solid var(--glass-edge);background:var(--solid);box-shadow:0 30px 60px -20px var(--shadow);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .35s var(--ease),visibility 0s .25s}
-  .links.open{opacity:1;visibility:visible;transform:none;transition-delay:0s}
-  .links a{padding:14px 14px;font-size:17px;color:var(--ink)}
+  .menu{display:block}.links,.nav-bar .watch,.state,.shelf-end,.what{display:none}.state+.menu{margin-left:auto}
+  .open .shelf{max-height:calc(100dvh - 90px);overflow-y:auto;overscroll-behavior:contain}
+  .shelf-two{display:block}.item{height:auto;min-height:122px;padding:17px 16px}.item+.item{border-left:0;border-top:1px solid var(--line)}
+  .item b{margin:9px 0 5px;font-size:21px}.go{position:static;font-size:15px;font-weight:400;color:var(--mut)}.go i{display:none}
+  .item img{left:auto;right:0;top:0;width:158px;height:122px;-webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}
+  .shelf-more{display:block;border-top:1px solid var(--line);padding:6px 16px 10px}.shelf-more a{display:block;padding:12px 0;font-size:17px;text-decoration:none}
   .page-head p{font-size:17px;margin-top:18px}
   .prose{display:block;padding-bottom:80px}
   .prose>h2{padding:28px 0 12px}

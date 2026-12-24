@@ -1,0 +1,9 @@
+<dialog class="cinema" id="cinema" aria-label="The Void showcase film">
+  <button class="shut" id="shut" type="button" aria-label="Close the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <!-- The host cannot send part of a file, which iPhones need for an mp4. The first source is the same film cut into short files for them. -->
+  <video id="movie" controls playsinline preload="none" width="1920" height="1080" aria-label="The Void showcase film" aria-describedby="film-note">
+    <source src="/film/the-void.m3u8" type="application/vnd.apple.mpegurl">
+    <source src="/film/the-void.mp4" type="video/mp4">
+  </video>
+  <p class="fine fail" id="film-fail" role="status" hidden>The film did not load. <a href="/film/the-void.mp4">Open it on its own</a> or try again in a moment.</p>
+</dialog>
