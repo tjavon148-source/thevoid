@@ -27,7 +27,7 @@
 Turn the single page into a small, genuinely impressive product site that sells a $15 download to traders arriving from TikTok on phones. Highest priority is trust and clarity; effects serve the product, never hide it.
 
 ## Site map
-1. **Home** ("Editions", owner's pick, December 2026): two cards, The Void Journal (Chrome, $15 once, on sale) and The Void Terminal (Windows, monthly, preview only). Then the 44-second showcase film, the Journal's features, its price, the Terminal preview with a comparison table, and questions. Every buy button is for the Journal. Terminal has no download or checkout until the owner says so.
+1. **Home** ("Editions", owner's pick, December 2026): two cards, The Void Journal (Chrome, $15 once, on sale) and The Void Terminal (Windows, monthly, preview only). Then the highlights (four silent scenes, with the 44-second showcase film behind "Watch the film"), the Journal's features, its price, the Terminal preview with a comparison table, and questions. Every buy button is for the Journal. Terminal has no download or checkout until the owner says so.
 2. **Live demo** (/demo): clickable replica of dashboard, trades list, trade detail and vault lock screen, running on built-in sample data. No real extension code, no network calls. Click a day, open a trade, switch Today/Week/Month. Label "Sample data". This is the key conversion feature.
 3. **Setup** (/setup): public install guide. Steps: get your key (thanks page), install from the Chrome Web Store (button on the thanks page), pin the extension, open TradingView and activate the key, import Orders CSV, first settings (time zone, fee per contract, risk limits). Say to back up before updating.
 4. **Changelog** (/changelog): honest, short entries. Start with 0.1.0.
@@ -36,11 +36,14 @@ Turn the single page into a small, genuinely impressive product site that sells 
 7. **Thanks** (/thanks/, noindex): key, purchase code, Chrome Web Store button, optional Discord.
 
 ## Visual and motion
-- The film replaced the scrolling walkthrough. It loads only when someone presses play. Keep the visible note that it shows versions still in development until the released Journal matches it.
+- Highlights (owner's pick, December 2026: "how Apple would do it", not a video player). Four silent clips on the page's own background, no frame around them. The words are real page text, never part of the picture. A clip loads only when the section is close, plays only while it is on screen, then moves on to the next; dots jump, one button pauses or replays. Finished stills show instead with reduced motion, data saver, no JavaScript, a clip that fails, or an iPhone that refuses to autoplay (Low Power Mode).
+- The film opens in a window of its own with sound, only when someone asks for it.
+- Keep the visible note that the scenes and the film show versions still in development until the released Journal matches them, and keep "Fictional trades" next to them.
 - Never animate a blur radius: it makes scrolling stutter. Fade between a sharp and a soft copy instead.
 - No autoplay audio. Respect prefers-reduced-motion everywhere (static fallback). Phones get a lighter version (lower DPR, fewer effects, no pin if it hurts usability).
 
 ## Technical
+- Highlights: each scene has a wide version (`-desk`, 2560x1440) and one framed for phones (`-phone`, 1080x1350), as mp4, HLS for Safari, and a first and last picture. The clip background is exactly the page color (`--bg`), so if that color changes the clips must be rendered again.
 - Film files are in public/film. Cloudflare sends whole files only, and iPhones will not play an mp4 that way, so the page offers the same film in short files (HLS) first and the mp4 second. After changing the mp4, remake the short files: `ffmpeg -i the-void.mp4 -c copy -f hls -hls_time 4 -hls_playlist_type vod -hls_segment_filename part%02d.ts the-void.m3u8`. No single file may be over 25 MB.
 - Static site; the only backend is the bot Worker in bot/ (Discord interactions, Stripe webhook, /purchase for the thanks page, KV storage). Original suggestion: Astro (static output) with islands for the interactive parts, or Vite plus plain TS. Choose what keeps the demo simple and the bundle small and say why.
 - Deploy: GitHub repo with Cloudflare auto-deploy on push to main (Workers static assets or Pages). The current live site is a Cloudflare project named `thevoid`; attach gethevoid.com there.

@@ -33,25 +33,53 @@
     </div>
   </section>
 
-  <section class="film" id="film" aria-labelledby="film-h"><div class="wrap">
-    <h2 id="film-h">Journal and Terminal in action</h2>
-    <p class="sub">44 seconds &middot; Product preview &middot; Fictional trades</p>
-    <div class="screen" id="screen">
+  <section class="film" id="film" aria-labelledby="film-h">
+    <div class="wrap film-hd">
+      <div><h2 id="film-h">Journal and Terminal in action</h2><p class="sub">Product preview &middot; Fictional trades</p></div>
+      <a class="see js-watch" href="/film/the-void.mp4" aria-label="Watch the film, 44 seconds, with sound">Watch the film<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13"/><path d="M11.4 9.2l7.8 4.8-7.8 4.8z"/></svg></a>
+    </div>
+    <!-- Each scene is a still picture. home.js puts a silent clip on top of it when the scene is on screen. -->
+    <div class="reel" id="reel" role="group" aria-label="Highlights">
+      <ol class="track" id="track" tabindex="0" aria-label="Four scenes, scroll sideways">
+        <li class="scene" data-clip="dial">
+          <div class="say"><h3>Your session on one dial.</h3><p>Your hours, the news and what you have left to lose today. In The Void Terminal, now in preview.</p></div>
+          <div class="clip"><picture><source media="(max-width:800px)" srcset="/film/dial-phone-end.webp" width="1080" height="1350"><img src="/film/dial-desk-end.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="The Void Terminal on Windows. A round clock reads 9:47 with trading hours and news times marked around it, next to $616.56 left to lose today, one open trade and today’s plan."></picture></div>
+        </li>
+        <li class="scene" data-clip="chart">
+          <div class="say"><h3>Right on your TradingView chart.</h3><p>Press <kbd>Alt</kbd> <kbd>J</kbd> and The Void Journal opens over it.</p></div>
+          <div class="clip"><picture><source media="(max-width:800px)" srcset="/film/chart-phone-end.webp" width="1080" height="1350"><img src="/film/chart-desk-end.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="A sample TradingView chart with The Void Journal open on top of it, showing the dashboard while the chart stays visible."></picture></div>
+        </li>
+        <li class="scene" data-clip="import">
+          <div class="say"><h3>Drop in your orders.</h3><p>The journal pairs each buy and sell into a trade.</p></div>
+          <div class="clip"><picture><source media="(max-width:800px)" srcset="/film/import-phone-end.webp" width="1080" height="1350"><img src="/film/import-desk-end.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="The import page of The Void Journal. An Orders.csv file has been read: 12 orders became 4 new trades, listed with their results."></picture></div>
+        </li>
+        <li class="scene" data-clip="dash">
+          <div class="say"><h3>See the bigger picture.</h3><p>Daily results, your month and your running total, added up for you.</p></div>
+          <div class="clip"><picture><source media="(max-width:800px)" srcset="/film/dash-phone-end.webp" width="1080" height="1350"><img src="/film/dash-desk-end.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="The Void Journal dashboard with sample trades: results for each day of December, win rate and other totals, and a running total line."></picture></div>
+        </li>
+      </ol>
+      <div class="ctl" id="ctl" hidden>
+        <div class="dots" id="dots"><button type="button" aria-label="Scene 1 of 4: Your session on one dial"><i></i></button><button type="button" aria-label="Scene 2 of 4: Right on your TradingView chart"><i></i></button><button type="button" aria-label="Scene 3 of 4: Drop in your orders"><i></i></button><button type="button" aria-label="Scene 4 of 4: See the bigger picture"><i></i></button></div>
+        <button class="toggle" id="toggle" type="button" aria-label="Play the highlights"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8.2 5.4l10.6 6.6-10.6 6.6z"/><path class="i-pause" d="M7.6 5.6h3v12.8h-3zM13.4 5.6h3v12.8h-3z"/><path class="i-again" d="M12 5.2V1.9l5 4.1-5 4.1V7a5.2 5.2 0 1 0 5.2 5.2h1.9A7.1 7.1 0 1 1 12 5.2z"/></svg></button>
+      </div>
+    </div>
+    <div class="wrap film-end">
+      <p class="fine" id="film-note">These scenes and the film show versions still in development. The Journal on sale today looks different, and some of what you see is not in it yet.</p>
+      <details class="about"><summary>About this preview</summary>
+        <p>The Void Terminal for Windows shows the session clock, a plan to wait for a retest, a ten-minute break rule, a trade closing on the chart bar, and results by time of day. Alt+J opens The Void Journal over a sample TradingView chart in Chrome. The chart stays visible while you switch from the checklist to the dashboard. Journal imports an order file, finds the Retest setup, shows its six fills and expands to the dashboard.</p>
+        <p>The footage uses development versions, fictional records, a simulated chart and a simulated Tradovate feed. The film has music and effects only. The scenes above are silent. Features may differ from the current release.</p>
+      </details>
+    </div>
+    <dialog class="cinema" id="cinema" aria-label="The Void showcase film">
+      <button class="shut" id="shut" type="button" aria-label="Close the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <!-- The host cannot send part of a file, which iPhones need for an mp4. The first source is the same film cut into short files for them. -->
-      <video id="reel" controls playsinline preload="none" poster="/film/poster.webp" width="1920" height="1080" aria-label="The Void product showcase" aria-describedby="film-note">
+      <video id="movie" controls playsinline preload="none" width="1920" height="1080" aria-label="The Void showcase film" aria-describedby="film-note">
         <source src="/film/the-void.m3u8" type="application/vnd.apple.mpegurl">
         <source src="/film/the-void.mp4" type="video/mp4">
-        <a href="/film/the-void.mp4">Download the showcase video</a>
       </video>
-      <button class="play" id="play" type="button" aria-label="Play the showcase, 44 seconds, with sound" hidden><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z"/></svg></button>
-    </div>
-    <p class="fine fail" id="film-fail" role="status" hidden>The film did not load. <a href="/film/the-void.mp4">Open it on its own</a> or try again in a moment.</p>
-    <p class="fine" id="film-note">The film shows versions still in development. The Journal on sale today looks different, and some of what you see is not in it yet.</p>
-    <details class="about"><summary>About this preview</summary>
-      <p>The Void Terminal for Windows shows the session clock, a plan to wait for a retest, a ten-minute break rule, a trade closing on the chart bar, and results by time of day. Alt+J opens The Void Journal over a sample TradingView chart in Chrome. The chart stays visible while you switch from the checklist to the dashboard. Journal imports an order file, finds the Retest setup, shows its six fills and expands to the dashboard.</p>
-      <p>The footage uses development versions, fictional records, a simulated chart and a simulated Tradovate feed. Music and effects only. Features may differ from the current release.</p>
-    </details>
-  </div></section>
+      <p class="fine fail" id="film-fail" role="status" hidden>The film did not load. <a href="/film/the-void.mp4">Open it on its own</a> or try again in a moment.</p>
+    </dialog>
+  </section>
 
   <section class="rest" id="journal" aria-labelledby="journal-h"><div class="wrap">
     <div class="hd"><div><p class="eyebrow">The Void Journal &middot; Chrome</p><h2 id="journal-h">The trading journal that lives on your chart.</h2></div>
