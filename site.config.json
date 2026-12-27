@@ -1,7 +1,9 @@
 {
   "url": "https://gethevoid.com",
   "launch": true,
-  "selling": false,
+  "selling": true,
+  "released": false,
+  "discord": true,
   "signin": false,
   "buy": { "month": "https://buy.stripe.com/aFaeVcfVj65n1ta5Tzfw401", "year": "https://buy.stripe.com/bJe6oG4cB51j9ZGfu9fw402" },
   "portal": "https://billing.stripe.com/p/login/aFafZgfVj79r5Jq0zffw400",

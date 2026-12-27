@@ -1,6 +1,6 @@
 // Builds the website into ./site: node tools/build.mjs   (Cloudflare serves ./site as it is, so commit it too.)
 // Pages: src/pages, shared parts: src/partials, everything else: public. Links and switches: site.config.json.
-// {{#launch}}…{{/launch}} shows only when "launch" is true in the settings, {{^launch}}…{{/launch}} only when it is false. Same for signin and selling.
+// {{#launch}}…{{/launch}} shows only when "launch" is true in the settings, {{^launch}}…{{/launch}} only when it is false. Same for signin, selling, released (Journal 0.10.0 is out in the Chrome store) and discord (our bot still runs there).
 // "launch" on with "selling" off: the site is public and in search, but says the plans aren't on sale yet. Turn selling on once the Stripe links, the payment service and Journal 0.10.0 are live.
 import { createHash } from 'node:crypto'; import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'; import { dirname, join } from 'node:path';
 const root = join(import.meta.dirname, '..'), out = process.env.SITE_OUT || join(root, 'site'), read = (...p) => readFileSync(join(root, ...p), 'utf8').replace(/\r\n/g, '\n');
@@ -21,7 +21,7 @@ const item = ([href, label, icon], path) => `<a href="${href}" data-tip="${label
 const arrow = '<svg><use href="#arrow"/></svg>', say = `<span>${c.selling ? 'Get the Journal' : 'Not on sale yet'} · $20 a month</span>`;
 const purchase = c.buy.month && c.buy.year && (c.selling || !c.launch) ? `<a class="buy" id="purchase" data-buy href="${c.buy.month}" data-month="${c.buy.month}" data-year="${c.buy.year}">${say} ${arrow}</a>` : `<button class="buy" id="purchase" data-buy>${say} ${arrow}</button>`;
 const portal = c.launch && !c.selling ? '<p class="error" role="note">The plans aren’t on sale yet, so there’s nothing to manage here. If you already bought the Journal, your key keeps working.</p>' : c.portal ? `<a class="buy" href="${c.portal}" rel="noopener">Continue to Stripe ${arrow}</a>` : '<p class="error" role="note">Stripe isn’t connected on this copy of the site yet.</p>';
-const when = (html) => { for (const k of ['launch', 'signin', 'selling']) html = html.replace(new RegExp(`{{#${k}}}([\\s\\S]*?){{/${k}}}`, 'g'), (_, x) => (c[k] ? x : '')).replace(new RegExp(`{{\\^${k}}}([\\s\\S]*?){{/${k}}}`, 'g'), (_, x) => (c[k] ? '' : x)); return html; };
+const when = (html) => { for (const k of ['launch', 'signin', 'selling', 'released', 'discord']) html = html.replace(new RegExp(`{{#${k}}}([\\s\\S]*?){{/${k}}}`, 'g'), (_, x) => (c[k] ? x : '')).replace(new RegExp(`{{\\^${k}}}([\\s\\S]*?){{/${k}}}`, 'g'), (_, x) => (c[k] ? '' : x)); return html; };
 const attr = (x) => x.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
 if (existsSync(out)) rmSync(out, { recursive: true });
@@ -44,7 +44,7 @@ for (const f of readdirSync(join(root, 'src', 'pages')).filter((f) => f.endsWith
     buy: m.private || path === '/account/' ? '' : `<a class="buy" href="${home ? '#get' : '/pricing/'}"><span class="word">${c.selling || !c.launch ? 'Get Journal' : 'See price'} ·&nbsp;</span>$20<span class="word">&nbsp;a month</span></a>`, purchase, portal, api: c.api, store: c.store };
   let html = part('_page.html').replace('{{body}}', () => body); html = when(html).replace(/{{(\w+)}}/g, (x, k) => { if (!(k in values)) throw Error(`${f}: nothing for ${x}`); return values[k]; }).replace('/css/main.css"', () => stamp('/css/main.css') + '"');
   if (/{{|\.html"/.test(html.replaceAll('/404.html', ''))) throw Error(`${f}: something was left unfilled`);
-  if (c.launch && (c.selling ? /Design preview|Not out yet|isn’t connected|[Nn]ot on sale yet/ : /Design preview|isn’t connected/).test(html)) throw Error(`${f}: preview words are still in the launch build`);
+  if (c.launch && (c.selling ? /Design preview|isn’t connected|[Nn]ot on sale yet/ : /Design preview|isn’t connected/).test(html)) throw Error(`${f}: preview words are still in the launch build`);
   const to = join(out, path.endsWith('.html') ? path : path + 'index.html'); mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, html + '\n'); if (!m.noindex) map.push(here);
 }
 map.sort(); writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${map.map((u) => `<url><loc>${u}</loc></url>\n`).join('')}</urlset>\n`);
