@@ -7,6 +7,7 @@ import { handleStripeEvent, verifyStripeSignature, codeForSession, claimCode, lo
 import { renewPass } from './monthly.js';
 import { adminPage } from './admin.js';
 import { affiliateApi } from './affiliate.js';
+import { accountApi } from './account.js';
 import { GW, handleGiveawayButton, handleGiveawayCommand, runDue } from './giveaway.js';
 export const IDS = { agree: 'void:agree', payLink: 'void:paylink', key: 'void:key' };
 
@@ -114,7 +115,7 @@ export async function handleInteraction(i, env, fetchFn = fetch, now = () => Dat
 
 export default {
   async scheduled(event, env, ctx) { ctx.waitUntil(runDue(env)); },   // cron: ends giveaways whose time is up
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const cors = { 'access-control-allow-origin': env.SITE_ORIGIN || 'https://gethevoid.com', 'access-control-allow-methods': 'GET', vary: 'origin' };
     if (url.pathname === '/purchase' && request.method === 'GET') {
@@ -129,6 +130,7 @@ export default {
     }
     if (url.pathname === '/owner' || url.pathname === '/admin' || url.pathname.startsWith('/admin/')) return adminPage(request, env, url.pathname);
     if (url.pathname.startsWith('/affiliate/')) return affiliateApi(request, env, url.pathname);
+    if (url.pathname.startsWith('/account/')) return accountApi(request, env, url.pathname, { later: (p) => ctx?.waitUntil(p) });
     if (url.pathname === '/stripe' && request.method === 'POST') {
       const body = await request.text();
       if (!(await verifyStripeSignature(request.headers.get('stripe-signature'), body, env.STRIPE_WEBHOOK_SECRET))) return new Response('Bad signature', { status: 400 });

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090b">
+<meta name="description" content="Your key, the install link and your plan.">
+<title>Your Journal — The Void</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-512.png">
+<link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/main.css?v=8ddac40c">
+<script defer src="/js/site.js?v=59ba577c"></script>
+<script defer src="/js/account.js?v=7267a564"></script>
+<script>
+// Where the visitor came from decides which way the page slides in.
+{
+  const root=document.documentElement,here='/account/',order=['/','/features/','/pricing/','/whats-new/','/help/','/signin/','/account/']
+  try{
+    const from=sessionStorage.getItem('void-from')
+    if(from&&from!==here&&!root.classList.contains('arriving')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      root.dataset.from=from
+      root.style.setProperty('--dir',order.indexOf(from)<order.indexOf(here)?1:-1)
+      root.classList.add('turning')
+    }
+  }catch{}
+}
+</script>
+</head>
+<body class="page-account">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<mask id="cut" maskUnits="userSpaceOnUse" x="140" y="90" width="744" height="800"><rect x="140" y="90" width="744" height="800" fill="#fff"/><path d="M313 140 L512 690 L711 140" fill="none" stroke="#000" stroke-width="118" stroke-linejoin="round"/></mask>
+<symbol id="v" viewBox="140 100 744 780"><circle cx="512" cy="512" r="338" fill="none" stroke="currentColor" stroke-width="42" mask="url(#cut)"/><path d="M313 140 L512 690 L711 140" fill="none" stroke="currentColor" stroke-width="60" stroke-miterlimit="10"/></symbol>
+<symbol id="i-index" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.500a.5.5 0 0 1-.5-.5z"/></symbol>
+<symbol id="i-features" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8.500 16v-5M13 16V7M17.500 16v-7"/></symbol>
+<symbol id="i-pricing" viewBox="0 0 24 24"><path d="M4 4.500h7.500L20 13l-7 7-8.500-8.500zM8.500 8.500h.01"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M9.700 9.700a2.400 2.400 0 1 1 3.500 2.100c-.8.400-1.200.9-1.200 1.700M12 16.300h.01"/></symbol>
+<symbol id="i-signin" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.800"/><path d="M4.500 20c.8-3.800 3.700-5.800 7.500-5.800s6.700 2 7.500 5.800"/></symbol>
+<symbol id="i-account" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.800"/><path d="M4.500 20c.8-3.800 3.700-5.800 7.500-5.800s6.700 2 7.500 5.800"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.5 4.7q0-2 1.9-1l12 7.3q1.6 1 0 2l-12 7.3q-1.9 1-1.9-1z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.5" d="M8 5v14M16 5v14"/></symbol>
+<symbol id="replay" viewBox="0 0 24 24"><path d="M4.8 10a7.6 7.6 0 1 1 .3 5M4.5 4v6H10"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+</defs><symbol id="send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 7.5 12 3.5l4 4M6 11H5v9h14v-9h-1"/></symbol></svg>
+
+<a class="skip" href="#content">Skip to content</a>
+<header>
+<a class="brand" href="/"><svg><use href="#v"/></svg><span class="brand-name">The Void</span><span class="here" aria-hidden="true">Your Journal</span></a>
+<button class="menu-toggle" aria-controls="navigation" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+<nav id="navigation" aria-label="Main navigation"><a href="/" data-tip="Home"><svg class="ico"><use href="#i-index"/></svg><span class="word">Home</span></a><a href="/features/" data-tip="Features"><svg class="ico"><use href="#i-features"/></svg><span class="word">Features</span></a><a href="/pricing/" data-tip="Pricing"><svg class="ico"><use href="#i-pricing"/></svg><span class="word">Pricing</span></a><a href="/help/" data-tip="Help"><svg class="ico"><use href="#i-help"/></svg><span class="word">Help</span></a><a href="/signin/" data-tip="Sign in" aria-current="true"><svg class="ico"><use href="#i-signin"/></svg><span class="word">Sign in</span></a></nav>
+
+</header>
+<script>
+// The marker slides from the last page's name to this one.
+{
+  const root=document.documentElement,now=document.querySelector('#navigation [aria-current]')
+  if(root.classList.contains('turning')&&now&&now.offsetWidth){
+    const old=document.querySelector('#navigation a[href="'+root.dataset.from+'"]'),a=now.getBoundingClientRect(),b=old?.getBoundingClientRect()
+    now.animate(b?[{transform:'translateX('+(b.left-a.left)+'px)',width:b.width+'px'},{transform:'none',width:a.width+'px'}]:[{opacity:0,transform:'scale(.8)'},{opacity:1,transform:'none'}],{duration:560,easing:'cubic-bezier(.3,.9,.25,1)',pseudoElement:'::before'})
+  }
+}
+</script>
+<main id="content" tabindex="-1">
+<div class="wrap account" id="account" data-api="https://void-bot.tjavon148.workers.dev">
+<div class="account-head"><h1>Your Journal</h1><p id="state" role="status">Opening your page…</p></div>
+<div class="actions" id="stuck" hidden><button class="buy" id="retry" hidden>Try again</button><a class="buy" id="new-link" href="/signin/" hidden>Get a new link</a></div>
+<div id="mine" hidden>
+<div id="cards"></div>
+<section class="line" id="reinstall"><h2>Reinstalling?</h2><div><p><b>Back up first.</b> Removing the Journal from Chrome deletes the trades stored in it. Pick a backup folder in its Settings, then remove it, add it again and paste your key.</p><a class="guide" href="/help/#setup">Setup guide <svg><use href="#arrow"/></svg></a></div></section>
+<section class="line" id="plan"><h2>Billing</h2><div><p>Change your card, switch to yearly, see receipts or cancel.</p><div class="actions"><a class="watch" href="https://billing.stripe.com/p/login/aFafZgfVj79r5Jq0zffw400" rel="noopener">Manage billing at Stripe <svg><use href="#arrow"/></svg></a></div><p class="fine">Stripe asks for your email again and sends its own link.</p></div></section>
+<section class="line"><h2>Help</h2><div><p>Email <a href="mailto:support@gethevoid.com">support@gethevoid.com</a>.</p><button class="text" id="leave">Sign out</button></div></section>
+</div>
+<template id="card"><section class="own"><div class="own-top"><div><h2>The Void Journal</h2><p class="about"></p></div><a class="buy get" href="https://chromewebstore.google.com/detail/the-void/jflmlodafcimbhnbhhegcnhaddolmkme" target="_blank" rel="noopener">Add to Chrome <svg><use href="#arrow"/></svg></a></div>
+<div class="key"><label>Your key</label><div class="key-row"><input type="password" readonly autocomplete="off" spellcheck="false"><button class="watch show" aria-pressed="false">Show</button><button class="watch copy">Copy</button></div>
+<p class="fine" role="status">Paste it the first time the Journal opens on TradingView. Keep it private.</p></div></section></template>
+</div>
+</main>
+<footer class="site-footer pane"><div class="bubble foot-links">
+<a href="/" class="brand"><svg><use href="#v"/></svg>The Void</a>
+<nav aria-label="Product"><h2>Product</h2><a href="/features/">Features</a><a href="/pricing/">Pricing</a><a href="/whats-new/">What’s new</a></nav>
+<nav aria-label="Support"><h2>Support</h2><a href="/help/">Help</a><a href="/signin/">Sign in</a><a href="/signin/#affiliates">Affiliates</a><a href="mailto:support@gethevoid.com">Email us</a></nav>
+<nav aria-label="Legal"><h2>Legal</h2><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/refunds/">Refunds</a></nav>
+<div class="risk">
+<p>Futures trading involves risk. This tool can’t enforce your firm’s limits. All trades, accounts and prices shown on this site are made up and don’t show real results.</p>
+<p>The Void is independent. It isn’t made, endorsed or supported by TradingView, Tradovate or any prop firm.</p>
+
+</div>
+</div></footer>
+
+</body>
+</html>

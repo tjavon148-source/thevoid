@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#08090b">
-<meta name="description" content="Your plan and receipts, or your affiliate page.">
+<meta name="description" content="Your key and your plan, or your affiliate page.">
 <title>Sign in — The Void</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://gethevoid.com/signin/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="The Void"><meta property="og:title" content="Sign in — The Void"><meta property="og:description" content="Your plan and receipts, or your affiliate page."><meta property="og:url" content="https://gethevoid.com/signin/"><meta property="og:image" content="https://gethevoid.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="The Void"><meta property="og:title" content="Sign in — The Void"><meta property="og:description" content="Your key and your plan, or your affiliate page."><meta property="og:url" content="https://gethevoid.com/signin/"><meta property="og:image" content="https://gethevoid.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-512.png">
 <link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/main.css?v=ddfe5550">
-<script defer src="/js/site.js?v=3320f04c"></script>
-<script defer src="/js/affiliates.js?v=a522e863"></script>
+<link rel="stylesheet" href="/css/main.css?v=8ddac40c">
+<script defer src="/js/site.js?v=59ba577c"></script>
+<script defer src="/js/signin.js?v=48d2d900"></script>
+<script defer src="/js/affiliates.js?v=eeea8414"></script>
 <script>
 // Where the visitor came from decides which way the page slides in.
 {
@@ -70,11 +71,21 @@
 <h1>Sign in</h1>
 <div class="segmented" data-swap="#plan,#affiliates" role="group" aria-label="Who’s signing in"><button aria-pressed="true">Customers</button><button aria-pressed="false">Affiliates</button></div>
 <div id="plan">
-<div>
-<p>Stripe keeps your plan, card and receipts. Enter the email you paid with there, and they send you a link.</p>
-<a class="buy" href="https://billing.stripe.com/p/login/aFafZgfVj79r5Jq0zffw400" rel="noopener">Continue to Stripe <svg><use href="#arrow"/></svg></a>
-<p class="fine">Lost your key? Email <a href="mailto:support@gethevoid.com?subject=Lost%20my%20key">support@gethevoid.com</a> from the address you paid with.</p>
+<div id="ask">
+<p>Get your key, reinstall the Journal or manage your plan.</p>
+<form novalidate data-api="https://void-bot.tjavon148.workers.dev">
+<label for="email">Email you paid with</label>
+<input id="email" type="email" autocomplete="email" inputmode="email" aria-describedby="email-note email-error">
+<p id="email-error" class="error" role="alert" hidden></p>
+<p id="email-note" class="fine">We’ll send you a link, so there’s no password.</p>
+<button class="buy">Email me a link</button>
+</form>
 <p class="fine new">New here? <a href="/pricing/">See the Journal</a>.</p>
+</div>
+<div id="sent" hidden>
+<h2 tabindex="-1">Check your email</h2>
+<p>If <b id="to"></b> bought the Journal, a sign-in link is on its way. It works for 15 minutes.</p>
+<p class="fine new">Nothing there? Check spam, or <button class="text" id="again">use a different email</button>. We send at most 5 links a day. Still stuck? Email <a href="mailto:support@gethevoid.com?subject=I%20can%27t%20sign%20in">support@gethevoid.com</a>.</p>
 </div>
 </div>
 <div id="affiliates" data-api="https://void-bot.tjavon148.workers.dev" hidden>
@@ -99,7 +110,7 @@
 <div class="risk">
 <p>Futures trading involves risk. This tool can’t enforce your firm’s limits. All trades, accounts and prices shown on this site are made up and don’t show real results.</p>
 <p>The Void is independent. It isn’t made, endorsed or supported by TradingView, Tradovate or any prop firm.</p>
-<p>The pictures show the next Journal version, which isn’t out yet.</p>
+
 </div>
 </div></footer>
 

@@ -6,5 +6,9 @@
   ! Referrer-Policy
   Referrer-Policy: no-referrer
   Cache-Control: no-store
+/account/*
+  ! Referrer-Policy
+  Referrer-Policy: no-referrer
+  Cache-Control: no-store
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
