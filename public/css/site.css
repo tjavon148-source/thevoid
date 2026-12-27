@@ -123,7 +123,7 @@ input:is([type=search],[type=email]):focus{border-color:var(--gold);outline:none
 .or{display:flex;align-items:center;gap:16px;color:#a4aaad;margin:20px 0;font-size:15px}.or:before,.or:after{content:"";height:1px;flex:1;background:var(--line)}
 .google{width:20px;height:20px;stroke:none}#to{color:var(--ink);font-weight:500;overflow-wrap:anywhere}
 .text{color:var(--cta);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ffffff55}.text:hover{color:#fff}
-.page-signin .sign{align-items:start;padding-top:clamp(120px,18vh,190px)}.sign .segmented{margin:24px 0 28px}.sign .segmented button{flex:1;min-height:42px;font-size:16px}.sign h1+p,.sign #plan p:first-child{margin-top:0}.sign #plan>div>p:first-child{margin-bottom:28px;font-size:18px}
+.page-signin #affiliates{scroll-margin-top:420px}.page-signin .sign{align-items:start;padding-top:clamp(120px,18vh,190px)}.sign .segmented{margin:24px 0 28px}.sign .segmented button{flex:1;min-height:42px;font-size:16px}.sign h1+p,.sign #plan p:first-child{margin-top:0}.sign #plan>div>p:first-child{margin-bottom:28px;font-size:18px}
 .sign input+label{margin-top:18px}.sign .fine a{color:var(--ink);text-decoration:underline;text-underline-offset:4px}.sign .join{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}.join b{color:var(--ink);font-weight:500}
 
 /* Affiliates */
