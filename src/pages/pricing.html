@@ -1,0 +1,42 @@
+<!-- {"title":"Pricing — The Void Journal","desc":"The Void Journal costs $20 a month or $192 a year. Cancel any time.","css":["offer.css"],"path":"/pricing/"} -->
+<main id="content" tabindex="-1">
+<section class="deal" id="get" aria-labelledby="get-title">
+<div class="deal-buy">
+<h1 id="get-title">The Void Journal</h1>
+{{_billing.html}}
+<div class="price" role="status"><b>$20</b><span>a month, plus sales tax where it applies.<br>Cancel any time.</span></div>
+{{purchase}}
+<p class="renews">{{#selling}}$20 today, then{{/selling}}{{^selling}}Not on sale yet. When it opens: $20 to start, then{{/selling}} $20 every month until you cancel. {{#signin}}Cancel from your account or by email.{{/signin}}{{^signin}}Cancel on Stripe or by email.{{/signin}} You can still read, edit and export your trades afterwards.</p>
+</div>
+<div class="deal-info">
+<div class="segmented" data-swap="#you-get,#you-need,#you-pay" role="group" aria-label="Details"><button aria-pressed="true">You get</button><button aria-pressed="false">You need</button><button aria-pressed="false">After you pay</button></div>
+<div id="you-get"><h2>What you get</h2>
+<ul class="included">
+<li>Room to drawdown and profit target for every prop account</li>
+<li>As many accounts as you trade</li>
+<li>Tradovate order import, plus trades logged by hand</li>
+<li>A calendar, trade reviews and weekly reviews</li>
+<li>A pre-session checklist beside your chart</li>
+<li>Trades and notes stored in your own browser</li>
+</ul></div>
+<div id="you-need" hidden><h2>What you need</h2>
+<ul class="included">
+<li>Chrome on a desktop or laptop. It doesn’t run on phones or tablets.</li>
+<li>A TradingView account</li>
+<li>Your Orders export from Tradovate, if you want to import</li>
+</ul></div>
+<div id="you-pay" hidden><h2>After you pay</h2>
+<ol class="steps">
+<li><h3>Get your key</h3><p>It shows on the page you land on after checkout.</p></li>
+{{#signin}}<li><h3>Your account is ready</h3><p>No sign-up first. It’s made from your checkout email and keeps your key, plan and receipts.</p></li>{{/signin}}{{^signin}}<li><h3>Save it somewhere safe</h3><p>No account to make. Lost your key? Email us from the address you paid with.</p></li>{{/signin}}
+<li><h3>Add it to Chrome</h3><p>Open TradingView, paste your key once and import your first session.</p></li>
+</ol></div>
+</div>
+<div class="deal-notes">
+{{_send.html}}
+<p>For one person on desktop Chrome.</p>
+<p>Refunds are handled case by case, by the owner or by Link, the Stripe service that sells the plan. <a href="/refunds/">Refund policy</a></p>
+<p>See it <a href="/#compare">next to TradeZella</a>, or find more answers in <a href="/help/">Help</a>.</p>
+</div>
+</section>
+</main>

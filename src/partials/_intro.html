@@ -1,0 +1,17 @@
+<script>
+// The opening plays every time Home loads: first visit, refresh, coming back from another page, and the back button.
+{
+  const root=document.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)')
+  let timer
+  const stop=()=>{clearTimeout(timer);root.classList.remove('arriving')}
+  const play=()=>{
+    if(calm.matches)return
+    stop();root.offsetWidth;root.classList.add('arriving')
+    timer=setTimeout(stop,1300)
+  }
+  // Anyone who starts using the page skips straight to it
+  for(const event of ['pointerdown','keydown','wheel','touchstart'])addEventListener(event,stop,{passive:true})
+  addEventListener('pageshow',e=>{if(e.persisted)play()})
+  play()
+}
+</script>

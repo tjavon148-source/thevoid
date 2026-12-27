@@ -1,0 +1,54 @@
+<!-- {"title":"Help — The Void Journal","desc":"Set up The Void Journal, import your Tradovate orders and find answers.","js":["help.js"],"path":"/help/"} -->
+<main id="content" tabindex="-1">
+<div class="wrap page-head">
+<h1>Help</h1>
+<label class="find" for="find">Search the answers</label>
+<div class="find-box"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="find" type="search" autocomplete="off" placeholder="key, import, backup…"></div>
+<p id="found" role="status"></p>
+</div>
+<section class="wrap split-info setup" id="setup">
+<div><h2>Set it up</h2><p>You need Chrome on a desktop or laptop, a TradingView account and your key.</p></div>
+<ol class="steps">
+<li><h3>Get your key</h3><p>It’s on the page you land on after checkout, {{#signin}}and in <a href="/signin/">your account</a>. Copy all of it.{{/signin}}{{^signin}}and that page keeps showing it, so bookmark it. Copy all of it.{{/signin}} It starts with VOID.</p></li>
+<li><h3>Add the Journal to Chrome</h3><p>Use the install button next to your key. Then click the puzzle piece in Chrome and pin The Void.</p></li>
+<li><h3>Open a TradingView chart</h3><p>Paste your key when the Journal asks for it. After that, press <kbd>Alt</kbd> + <kbd>J</kbd> to open and close it.</p></li>
+<li><h3>Import your orders</h3><p>In Tradovate, export Orders from Account Reports. Drop the CSV into Import.</p></li>
+<li><h3>Check your settings</h3><p>Set your time zone, your fee per contract and your daily limits.</p></li>
+<li><h3>Pick a backup folder</h3><p>Your journal lives in your browser. A backup folder lets you restore it on another computer.</p></li>
+</ol>
+</section>
+<div class="wrap answers">
+<section><h2>Key and account</h2><div>
+<details><summary>I lost my key</summary><p>{{#signin}}<a href="/signin/">Sign in</a> with the email you paid with. Your key is on the first screen.{{/signin}}{{^signin}}Email <a href="mailto:support@gethevoid.com?subject=Lost%20my%20key">support@gethevoid.com</a> from the address you paid with and we’ll send it to you.{{/signin}}</p></details>
+<details><summary>I paid with a different email</summary><p>{{#signin}}Sign in with the email on your Stripe receipt. If you can’t reach that inbox any more, email us.{{/signin}}{{^signin}}Use the email on your Stripe receipt. If you can’t reach that inbox any more, email us.{{/signin}}</p></details>
+<details><summary>Can I share my copy?</summary><p>One plan is for one person. Your key is tied to your plan, so keep it private.</p></details>
+<details><summary>What about refunds?</summary><p>Refunds are handled case by case, by the owner or by Link, the Stripe service that sells the plan. For further questions, email support at <a href="mailto:support@gethevoid.com">support@gethevoid.com</a>.</p></details>
+</div></section>
+<section><h2>Your plan</h2><div>
+<details><summary>How do the plans work?</summary><p>{{^selling}}The plans aren’t on sale yet. When they are: {{/selling}}Pay $20 a month, or $192 a year, which is 20% off, plus sales tax where it applies. The plan renews at the same price until you cancel. We email you before a yearly plan renews. Stripe takes the payment. Your key renews by itself, so you only paste it once.</p></details>
+<details><summary>How do I cancel?</summary><p>{{#signin}}Open <a href="/account/">your account</a> and choose Change card or cancel.{{/signin}}{{^signin}}Open <a href="/manage/">Manage your plan</a> and follow the link to Stripe.{{/signin}} You can also email <a href="mailto:support@gethevoid.com?subject=Cancel%20my%20plan">support@gethevoid.com</a> from the address you paid with.</p></details>
+<details><summary>Can I switch between monthly and yearly?</summary><p>{{#signin}}Yes, from <a href="/account/">your account</a>.{{/signin}}{{^signin}}Yes, on Stripe. <a href="/manage/">Manage your plan</a> takes you there.{{/signin}} Switch to yearly any time, and the days you’ve already paid for count toward it. A switch back to monthly starts when your year ends.</p></details>
+<details><summary>What happens to my trades if I cancel?</summary><p>They stay on your computer. The Journal works until the month or year you paid for ends. After that you can still read, edit and export everything, but you can’t add new trades. Start again and adding comes back.</p></details>
+<details><summary>What if my payment fails?</summary><p>Everything keeps working for 14 days, and the Journal shows a note. Update your card in that time and nothing changes.</p></details>
+<details><summary>I paid for The Void once, before these plans</summary><p>Your key keeps working and you won’t be charged again.</p></details>
+</div></section>
+<section><h2>Importing trades</h2><div>
+<details><summary>Which files can I import?</summary><p>Tradovate order exports. You can log any other trade by hand.</p></details>
+<details><summary>Does it connect to my broker?</summary><p>No. It reads the files you export. It doesn’t need your broker login, place trades or sync live positions.</p></details>
+<details><summary>Can I import the same file twice?</summary><p>Yes. Orders the Journal already has are skipped.</p></details>
+<details><summary>How do copied trades count?</summary><p>A copied trade counts once for daily limits and habit insights. Dollar totals include the result on each account.</p></details>
+</div></section>
+<section><h2>Prop accounts</h2><div>
+<details><summary>Will it stop me from hitting a limit?</summary><p>No. Alerts use the trades you’ve logged or imported. The Journal can’t block orders. Check your firm’s dashboard for current balances and limits.</p></details>
+<details><summary>My firm isn’t in the list</summary><p>Choose Other and enter the rules from your account page.</p></details>
+</div></section>
+<section><h2>Your data</h2><div>
+<details><summary>Where are my trades and notes stored?</summary><p>In your browser, on your computer. They aren’t kept on this site.</p></details>
+<details><summary>What does the Journal send to you?</summary><p>On a monthly or yearly plan, it sends your key once a day to check that the plan is active. It never sends your trades, notes or screenshots.</p></details>
+<details><summary>Does it work without internet?</summary><p>Yes. It keeps working for two weeks past the time you’ve paid for, then it needs to go online once to check your plan.</p></details>
+<details><summary>How do I move to a new computer?</summary><p>Pick a backup folder in Settings, copy that folder across and restore from it on the new computer.</p></details>
+<details><summary>I forgot my Vault PIN</summary><p>It can’t be recovered. You can reset the Vault, which deletes what’s inside, or restore it from a backup.</p></details>
+</div></section>
+</div>
+<section class="band"><div class="wrap closing"><h2>Still stuck?</h2><p>Write to us with the email you paid with.</p><a class="buy" href="mailto:support@gethevoid.com">Email support <svg><use href="#arrow"/></svg></a></div></section>
+</main>

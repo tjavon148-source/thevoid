@@ -1,0 +1,11 @@
+// Makes public/og.png, the picture shown when a link to the site is shared: node tools/make-og.mjs
+import { readFileSync } from 'node:fs'; import { join } from 'node:path'; import { launch, sleep } from './chrome.mjs';
+const root = join(import.meta.dirname, '..', 'public'), data = (f, t) => `data:${t};base64,${readFileSync(join(root, f)).toString('base64')}`;
+const symbols = readFileSync(join(root, '..', 'src', 'partials', '_symbols.svg'), 'utf8');
+const chrome = await launch(), p = await chrome.open('about:blank'); await p.cdp('Emulation.setDeviceMetricsOverride', { width: 1200, height: 630, deviceScaleFactor: 1, mobile: false });
+await p.run((html) => { document.open(); document.write(html); document.close(); }, `<!doctype html><style>@font-face{font-family:I;src:url(${data('fonts/InstrumentSans.woff2', 'font/woff2')});font-weight:400 700}
+*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;background:#111214;color:#f4f4f2;font-family:I;position:relative}
+.a{position:absolute;left:72px;top:72px;width:470px}.b{display:flex;gap:14px;align-items:center;font-size:30px;font-weight:600}.b svg{width:48px;height:48px;fill:none;stroke:#efe8da;stroke-width:1.5}.n{position:absolute;right:28px;bottom:24px;font-size:18px;padding:8px 14px;border-radius:9px;background:#111214e6;border:1px solid #ffffff24;color:#c9cbd0;margin:0}h1{font-size:66px;line-height:1.04;letter-spacing:-.035em;font-weight:600;margin-top:96px}p{font-size:25px;line-height:1.4;color:#a9abb0;margin-top:26px}
+.s{position:absolute;left:600px;top:92px;width:900px;border-radius:16px;border:1px solid #ffffff24;box-shadow:0 40px 90px #0009}</style>${symbols}
+<div class="a"><div class="b"><svg><use href="#v"/></svg>The Void</div><h1>The trading journal on your chart</h1><p>For futures traders with prop firm accounts. Works with TradingView in Chrome.</p></div><img class="s" src="${data('media/dashboard-desk.webp', 'image/webp')}"><p class="n">Sample data</p>`);
+await p.until(() => document.readyState === 'complete' && [...document.images].every((i) => i.complete && i.naturalWidth), 'pictures', 8000); await p.run(async () => { await document.fonts.ready; }); await sleep(300); await p.shot(join(root, 'og.png')); console.log('made og.png', p.errors.join(' ')); await chrome.close(); process.exit(0);

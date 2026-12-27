@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090b">
+<meta name="description" content="{{desc}}">
+<title>{{title}}</title>
+{{meta}}
+<link rel="stylesheet" href="/css/main.css">
+{{head}}
+<script>
+// Where the visitor came from decides which way the page slides in.
+{
+  const root=document.documentElement,here='{{path}}',order={{order}}
+  try{
+    const from=sessionStorage.getItem('void-from')
+    if(from&&from!==here&&!root.classList.contains('arriving')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      root.dataset.from=from
+      root.style.setProperty('--dir',order.indexOf(from)<order.indexOf(here)?1:-1)
+      root.classList.add('turning')
+    }
+  }catch{}
+}
+</script>
+</head>
+<body class="page-{{page}}">
+{{symbols}}
+{{before}}
+<a class="skip" href="#content">Skip to content</a>
+<header>
+<a class="brand" href="/"><svg><use href="#v"/></svg><span class="brand-name">The Void</span><span class="here" aria-hidden="true">{{here}}</span></a>
+<button class="menu-toggle" aria-controls="navigation" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+<nav id="navigation" aria-label="Main navigation">{{nav}}</nav>
+{{buy}}
+</header>
+<script>
+// The marker slides from the last page's name to this one.
+{
+  const root=document.documentElement,now=document.querySelector('#navigation [aria-current]')
+  if(root.classList.contains('turning')&&now&&now.offsetWidth){
+    const old=document.querySelector('#navigation a[href="'+root.dataset.from+'"]'),a=now.getBoundingClientRect(),b=old?.getBoundingClientRect()
+    now.animate(b?[{transform:'translateX('+(b.left-a.left)+'px)',width:b.width+'px'},{transform:'none',width:a.width+'px'}]:[{opacity:0,transform:'scale(.8)'},{opacity:1,transform:'none'}],{duration:560,easing:'cubic-bezier(.3,.9,.25,1)',pseudoElement:'::before'})
+  }
+}
+</script>
+{{body}}
+<footer class="site-footer pane"><div class="bubble foot-links">
+<a href="/" class="brand"><svg><use href="#v"/></svg>The Void</a>
+<nav aria-label="Product"><h2>Product</h2><a href="/features/">Features</a><a href="/pricing/">Pricing</a><a href="/whats-new/">What’s new</a></nav>
+<nav aria-label="Support"><h2>Support</h2><a href="/help/">Help</a><a href="/signin/">{{#signin}}Sign in{{/signin}}{{^signin}}Your plan{{/signin}}</a><a href="mailto:support@gethevoid.com">Email us</a></nav>
+<nav aria-label="Legal"><h2>Legal</h2><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/refunds/">Refunds</a></nav>
+<div class="risk">
+<p>Futures trading involves risk. This tool can’t enforce your firm’s limits. All trades, accounts and prices shown on this site are made up and don’t show real results.</p>
+<p>The Void is independent. It isn’t made, endorsed or supported by TradingView, Tradovate or any prop firm.</p>
+{{^selling}}<p>The pictures show the next Journal version, which isn’t out yet.</p>{{/selling}}
+</div>
+</div></footer>
+{{^selling}}<dialog id="off"><h3>Not on sale yet</h3><p>The plans aren’t open yet. The Journal will be $20 a month or $192 a year, plus sales tax where it applies, until you cancel. If you already bought it, your key keeps working.</p><form method="dialog"><button class="buy">Close</button></form></dialog>{{/selling}}
+</body>
+</html>

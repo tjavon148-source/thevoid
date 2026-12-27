@@ -1,0 +1,30 @@
+<!-- {"title":"Your account — The Void","desc":"Your key, plan and receipts.","js":["account.js"],"path":"/account/","noindex":true,"needs":"signin"} -->
+<main id="content" tabindex="-1">
+<div class="wrap account">
+<div class="account-head"><h1>Your account</h1><p>sample@example.com</p></div>
+<div id="owner">
+<section class="own" aria-labelledby="own-title">
+<div class="own-top"><div><h2 id="own-title">The Void Journal</h2><p>Monthly plan, started December 12, 2026</p></div>
+<button class="buy" data-buy data-note="install">Add to Chrome <svg><use href="#arrow"/></svg></button></div>
+<div class="key"><label for="key">Your key</label>
+<div class="key-row"><input id="key" type="password" readonly value="VOID2.SAMPLE-KEY.NOT-A-REAL-KEY" autocomplete="off" spellcheck="false"><button class="watch" id="show" aria-pressed="false">Show</button><button class="watch" id="copy">Copy</button></div>
+<p class="fine" id="copied" role="status">Paste it once, the first time the Journal opens on TradingView. Keep it private.</p></div>
+</section>
+<section class="line" id="plan"><h2>Your plan</h2><div><p id="plan-state" role="status">$20 a month. Renews on January 12, 2027.</p>
+<div class="actions"><button class="watch" id="manage" data-buy data-note="manage">Change card or cancel</button><button class="watch" id="yearly" data-buy data-note="yearly">Switch to yearly, 20% off</button></div>
+<p class="fine">This opens Stripe, who handles the payments. You can also cancel by emailing <a href="mailto:support@gethevoid.com?subject=Cancel%20my%20plan">support@gethevoid.com</a>.</p></div></section>
+<section class="line"><h2>Get set up</h2><ol class="mini"><li>Add the Journal to Chrome</li><li>Open a TradingView chart and paste your key</li><li>Import your Tradovate orders</li></ol><a class="guide" href="/help/#setup">Full setup guide <svg><use href="#arrow"/></svg></a></section>
+<section class="line"><h2>Receipts</h2>
+<div class="receipt"><span>The Void Journal</span><time datetime="2026-12-12">Dec 12, 2026</time><b>$20.00</b><button class="text" data-buy data-note="receipt">View receipt</button></div>
+<p class="fine">Refunds are handled case by case, by the owner or by Link, the Stripe service that sells the plan. <a href="/refunds/">Refund policy</a></p></section>
+</div>
+<div id="empty" hidden>
+<section class="own none"><h2>No Journal on this email</h2><p>If you paid with a different email, sign in with that one.</p>
+<div class="actions"><a class="buy" href="/signin/">Use a different email</a><a class="watch" href="/pricing/">See the Journal</a></div></section>
+</div>
+<section class="line"><h2>Your trades</h2><p>They aren’t kept here. Your trades, notes and screenshots stay in your browser, on your computer. <a href="/help/">How to back them up</a></p></section>
+<section class="line"><h2>Help</h2><p>Email <a href="mailto:support@gethevoid.com">support@gethevoid.com</a> or read the <a href="/help/">answers</a>.</p></section>
+<section class="line"><h2>Sign-in</h2><div class="leave"><a class="watch" href="/signin/">Sign out</a><button class="text" id="delete">Delete account</button></div></section>
+</div>
+</main>
+<dialog id="sure"><h3>Delete your account?</h3><p>This also cancels your plan. The Journal works until the time you paid for ends. After that you can still read, edit and export your trades, but not add new ones.</p><form method="dialog"><button class="buy">Keep my account</button><button class="text danger">Delete account</button></form></dialog>

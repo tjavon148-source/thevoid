@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090b">
+<meta name="description" content="What the Journal does across a trading day: checklist, chart panel, Tradovate import, trade review, dashboard and weekly review.">
+<title>Features — The Void Journal</title>
+<link rel="canonical" href="https://gethevoid.com/features/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="The Void"><meta property="og:title" content="Features — The Void Journal"><meta property="og:description" content="What the Journal does across a trading day: checklist, chart panel, Tradovate import, trade review, dashboard and weekly review."><meta property="og:url" content="https://gethevoid.com/features/"><meta property="og:image" content="https://gethevoid.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-512.png">
+<link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/main.css?v=9a7a42cc">
+<script defer src="/js/site.js?v=21f3f3b6"></script>
+<script defer src="/js/orders.js?v=9b9688a8"></script>
+<script>
+// Where the visitor came from decides which way the page slides in.
+{
+  const root=document.documentElement,here='/features/',order=['/','/features/','/pricing/','/whats-new/','/help/','/signin/','/account/']
+  try{
+    const from=sessionStorage.getItem('void-from')
+    if(from&&from!==here&&!root.classList.contains('arriving')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      root.dataset.from=from
+      root.style.setProperty('--dir',order.indexOf(from)<order.indexOf(here)?1:-1)
+      root.classList.add('turning')
+    }
+  }catch{}
+}
+</script>
+</head>
+<body class="page-features">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<mask id="cut" maskUnits="userSpaceOnUse" x="140" y="90" width="744" height="800"><rect x="140" y="90" width="744" height="800" fill="#fff"/><path d="M313 140 L512 690 L711 140" fill="none" stroke="#000" stroke-width="118" stroke-linejoin="round"/></mask>
+<symbol id="v" viewBox="140 100 744 780"><circle cx="512" cy="512" r="338" fill="none" stroke="currentColor" stroke-width="42" mask="url(#cut)"/><path d="M313 140 L512 690 L711 140" fill="none" stroke="currentColor" stroke-width="60" stroke-miterlimit="10"/></symbol>
+<symbol id="i-index" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.500a.5.5 0 0 1-.5-.5z"/></symbol>
+<symbol id="i-features" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8.500 16v-5M13 16V7M17.500 16v-7"/></symbol>
+<symbol id="i-pricing" viewBox="0 0 24 24"><path d="M4 4.500h7.500L20 13l-7 7-8.500-8.500zM8.500 8.500h.01"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M9.700 9.700a2.400 2.400 0 1 1 3.500 2.100c-.8.400-1.200.9-1.200 1.700M12 16.300h.01"/></symbol>
+<symbol id="i-signin" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.800"/><path d="M4.500 20c.8-3.800 3.700-5.800 7.500-5.800s6.700 2 7.500 5.800"/></symbol>
+<symbol id="i-account" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.800"/><path d="M4.500 20c.8-3.800 3.700-5.800 7.500-5.800s6.700 2 7.500 5.800"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.5 4.7q0-2 1.9-1l12 7.3q1.6 1 0 2l-12 7.3q-1.9 1-1.9-1z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.5" d="M8 5v14M16 5v14"/></symbol>
+<symbol id="replay" viewBox="0 0 24 24"><path d="M4.8 10a7.6 7.6 0 1 1 .3 5M4.5 4v6H10"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+</defs><symbol id="send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 7.5 12 3.5l4 4M6 11H5v9h14v-9h-1"/></symbol></svg>
+
+<a class="skip" href="#content">Skip to content</a>
+<header>
+<a class="brand" href="/"><svg><use href="#v"/></svg><span class="brand-name">The Void</span><span class="here" aria-hidden="true">Features</span></a>
+<button class="menu-toggle" aria-controls="navigation" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+<nav id="navigation" aria-label="Main navigation"><a href="/" data-tip="Home"><svg class="ico"><use href="#i-index"/></svg><span class="word">Home</span></a><a href="/features/" data-tip="Features" aria-current="page"><svg class="ico"><use href="#i-features"/></svg><span class="word">Features</span></a><a href="/pricing/" data-tip="Pricing"><svg class="ico"><use href="#i-pricing"/></svg><span class="word">Pricing</span></a><a href="/help/" data-tip="Help"><svg class="ico"><use href="#i-help"/></svg><span class="word">Help</span></a><a href="/signin/" data-tip="Your plan"><svg class="ico"><use href="#i-signin"/></svg><span class="word">Your plan</span></a></nav>
+<a class="buy" href="/pricing/"><span class="word">See price ·&nbsp;</span>$20<span class="word">&nbsp;a month</span></a>
+</header>
+<script>
+// The marker slides from the last page's name to this one.
+{
+  const root=document.documentElement,now=document.querySelector('#navigation [aria-current]')
+  if(root.classList.contains('turning')&&now&&now.offsetWidth){
+    const old=document.querySelector('#navigation a[href="'+root.dataset.from+'"]'),a=now.getBoundingClientRect(),b=old?.getBoundingClientRect()
+    now.animate(b?[{transform:'translateX('+(b.left-a.left)+'px)',width:b.width+'px'},{transform:'none',width:a.width+'px'}]:[{opacity:0,transform:'scale(.8)'},{opacity:1,transform:'none'}],{duration:560,easing:'cubic-bezier(.3,.9,.25,1)',pseudoElement:'::before'})
+  }
+}
+</script>
+<main id="content" tabindex="-1">
+<div class="wrap page-head">
+<h1>A trading day in the Journal</h1>
+<p>From your checks before the open to the review at the end of the week. The trades shown are made up.</p>
+</div>
+<div class="wrap day">
+<div class="hours">
+<section id="checklist">
+<div class="hour-head"><h2>Run your checklist</h2><time>Before the open</time></div>
+<div class="pair">
+<div><p>Write your own checks and mark the ones you need before your first order. The chart shows how many you’ve done, and the list clears every trading day.</p>
+<p>The rule you wrote in your last weekly review sits at the top.</p>
+<a class="guide" href="/?open=checklist">Try it in the demo <svg><use href="#arrow"/></svg></a></div>
+<figure aria-label="Checklist example">
+<figcaption>Before the open <small>Sample plan</small></figcaption>
+<div class="featured-number" aria-live="polite"><b>0 of 5</b> <span>required checks</span></div>
+<ul class="plan-list">
+<li><label><input type="checkbox">Check the news calendar</label></li><li><label><input type="checkbox">Mark key levels</label></li><li><label><input type="checkbox">Write down a bias for the session</label></li><li><label><input type="checkbox">Confirm the daily loss limit</label></li><li><label><input type="checkbox">Check account and position size</label></li>
+</ul>
+</figure>
+</div>
+</section>
+<section id="chart">
+<div class="hour-head"><h2>Keep it on your chart</h2><time>During the session</time></div>
+<p>Press Alt + J and the Journal opens over TradingView. A small label on the chart shows the room left on the account you picked, based on your last import.</p>
+<div class="clip"><video data-clip="chart" muted playsinline loop preload="none" aria-label="The Journal opens over a chart and shows the room left on two accounts"></video><button><svg><use href="#play"/></svg></button></div>
+</section>
+<section id="import">
+<div class="hour-head"><h2>Import your orders</h2><time>After the close</time></div>
+<p>Export your Orders from Tradovate and drop the file in. The Journal pairs your fills into trades, skips what it already has and updates every account.</p>
+<div class="sort" id="sort">
+<div class="sort-stage">
+<ol class="sort-steps" aria-hidden="true"><li><b>14</b> orders</li><li><b>7</b> trades</li><li><b>4</b> accounts</li></ol>
+<div class="sort-board" role="img" aria-label="Fourteen sample orders pair up into seven losing trades. The trades then lower the room left on four accounts: Eval A to 1,841 dollars, Eval B to 710, Eval C to 4,365 and Funded to 2,641."></div>
+</div>
+<button class="jump-less" id="sort-again"><svg><use href="#replay"/></svg>Play again</button>
+</div>
+<dl class="facts"><div><dt>Trade on another platform?</dt><dd>Log the trade by hand from the chart.</dd></div><div><dt>Logged it twice?</dt><dd>Merge a hand-logged trade with its import, so it counts once.</dd></div></dl>
+</section>
+<section class="look">
+<div class="hour-head"><h2>Go over the day</h2><time>After the close</time></div>
+<div class="segmented" data-swap="#accounts,#review,#dashboard" role="group" aria-label="Pages in the Journal"><button aria-pressed="true">Accounts</button><button aria-pressed="false">Trade review</button><button aria-pressed="false">Dashboard</button></div>
+<div id="accounts">
+<p>See evaluations and funded accounts side by side. Amber means an account needs a look.</p>
+<img class="shot" src="/media/accounts-desk.webp" width="2360" height="1560" loading="lazy" alt="Accounts page with three evaluations and one funded account, each with target, drawdown and consistency">
+<dl class="facts"><div><dt>Drawdown</dt><dd>The room left, and whether your limit still moves.</dd></div><div><dt>Target and consistency</dt><dd>How far to go, and your best day against your firm’s rule.</dd></div><div><dt>Copied trades</dt><dd>One trade on four accounts counts once toward your daily limits.</dd></div></dl>
+<p class="fine">Start from a preset for your firm or enter the rules yourself. Check them against your account page, because firms change their rules.</p>
+<a class="guide" href="/?open=accounts">Open the accounts in the demo <svg><use href="#arrow"/></svg></a>
+</div>
+<div id="review" hidden>
+<p>See your entry and exit beside the stop and target you planned. Tag the setup while you still remember why you took it.</p>
+<img class="shot" src="/media/review-desk.webp" width="2360" height="1560" loading="lazy" alt="Trade review: a list of trades beside one short, with its entry, exit, stop and target">
+<dl class="facts"><div><dt>Tags and notes</dt><dd>Mark the setup, what you did well and what you didn’t.</dd></div><div><dt>Screenshots and recap videos</dt><dd>Keep them with the trade.</dd></div><div><dt>Result in dollars or R</dt><dd>R compares the result with what you risked.</dd></div></dl>
+<a class="guide" href="/?open=trades">Open this trade in the demo <svg><use href="#arrow"/></svg></a>
+</div>
+<div id="dashboard" hidden>
+<p>The dashboard has a calendar, a running total and the numbers you choose. Click a day or a number to see the trades behind it.</p>
+<img class="shot" src="/media/dashboard-desk.webp" width="2360" height="1560" loading="lazy" alt="Dashboard for December with net result, win rate, a calendar and a running total">
+</div>
+</section>
+<section id="week">
+<div class="hour-head"><h2>Review the week</h2><time>Friday or Sunday</time></div>
+<div class="pair">
+<div><p>See how your trades added up by day and by tag. In this sample week, two revenge trades cost $213.</p>
+<p>Write one rule for next week. It shows up at the top of your checklist.</p>
+<a class="guide" href="/?open=reviews">Open this week in the demo <svg><use href="#arrow"/></svg></a></div>
+<figure aria-label="Weekly review example">
+<figcaption>Dec 14 – Dec 20 <div class="segmented" data-swap=".breakdown,.daily-bars" role="group" aria-label="Weekly results"><button aria-pressed="true">Tags</button><button aria-pressed="false">Days</button></div></figcaption>
+<div class="featured-number positive">+$1,775 <span>25 trades</span></div>
+<div class="breakdown">
+<div><span>Followed plan</span><small>19 trades</small><b class="positive">+$1,896</b></div>
+<div><span>Exited early</span><small>4 trades</small><b class="positive">+$92</b></div>
+<div><span>Revenge trade</span><small>2 trades</small><b class="negative">−$213</b></div>
+</div>
+<div class="daily-bars" hidden><div class="positive" style="--h:17.911344853493613px"><span>+$298</span><i></i><small>Mon</small></div><div class="negative" style="--h:9.8572501878287px"><span>−$164</span><i></i><small>Tue</small></div><div class="negative" style="--h:12.802404207362885px"><span>−$213</span><i></i><small>Wed</small></div><div class="positive" style="--h:31.49511645379414px"><span>+$524</span><i></i><small>Thu</small></div><div class="positive" style="--h:80px"><span>+$1,331</span><i></i><small>Fri</small></div></div>
+<p>Rule for next week</p><blockquote>“No trades after 11”</blockquote>
+</figure>
+</div>
+</section>
+</div>
+<nav class="rail" aria-label="On this page">
+<a href="#checklist">Checklist</a><a href="#chart">On your chart</a><a href="#import">Import</a><a href="#accounts">Accounts</a><a href="#review">Trade review</a><a href="#dashboard">Dashboard</a><a href="#week">Weekly review</a>
+</nav>
+</div>
+<section class="band"><div class="wrap">
+<h2>Also included</h2>
+<dl class="also">
+<div><dt>Payouts</dt><dd>Log one and the account balance goes down with it.</dd></div>
+<div><dt>Session clock</dt><dd>Time to the open or close, with the daily limits you set.</dd></div>
+<div><dt>News calendar</dt><dd>This week’s economic events by impact.</dd></div>
+<div><dt>The Vault</dt><dd>Private notes, pictures and videos behind a PIN.</dd></div>
+<div><dt>Share cards</dt><dd>A picture of a trade, day or week to post.</dd></div>
+<div><dt>Backup folder</dt><dd>Copies of your journal in a folder on your computer.</dd></div>
+</dl>
+<div class="last"><div><h2>$20 a month</h2><p>Or $192 a year, 20% off. Runs in Chrome on a desktop or laptop.</p></div><a class="buy" href="/pricing/">See what’s included <svg><use href="#arrow"/></svg></a></div>
+</div></section>
+</main>
+<footer class="site-footer pane"><div class="bubble foot-links">
+<a href="/" class="brand"><svg><use href="#v"/></svg>The Void</a>
+<nav aria-label="Product"><h2>Product</h2><a href="/features/">Features</a><a href="/pricing/">Pricing</a><a href="/whats-new/">What’s new</a></nav>
+<nav aria-label="Support"><h2>Support</h2><a href="/help/">Help</a><a href="/signin/">Your plan</a><a href="mailto:support@gethevoid.com">Email us</a></nav>
+<nav aria-label="Legal"><h2>Legal</h2><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/refunds/">Refunds</a></nav>
+<div class="risk">
+<p>Futures trading involves risk. This tool can’t enforce your firm’s limits. All trades, accounts and prices shown on this site are made up and don’t show real results.</p>
+<p>The Void is independent. It isn’t made, endorsed or supported by TradingView, Tradovate or any prop firm.</p>
+<p>The pictures show the next Journal version, which isn’t out yet.</p>
+</div>
+</div></footer>
+<dialog id="off"><h3>Not on sale yet</h3><p>The plans aren’t open yet. The Journal will be $20 a month or $192 a year, plus sales tax where it applies, until you cancel. If you already bought it, your key keeps working.</p><form method="dialog"><button class="buy">Close</button></form></dialog>
+</body>
+</html>

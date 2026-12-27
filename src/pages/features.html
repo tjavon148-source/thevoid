@@ -1,0 +1,82 @@
+<!-- {"title":"Features — The Void Journal","js":["orders.js"],"desc":"What the Journal does across a trading day: checklist, chart panel, Tradovate import, trade review, dashboard and weekly review.","path":"/features/"} -->
+<main id="content" tabindex="-1">
+<div class="wrap page-head">
+<h1>A trading day in the Journal</h1>
+<p>From your checks before the open to the review at the end of the week. The trades shown are made up.</p>
+</div>
+<div class="wrap day">
+<div class="hours">
+<section id="checklist">
+<div class="hour-head"><h2>Run your checklist</h2><time>Before the open</time></div>
+<div class="pair">
+<div><p>Write your own checks and mark the ones you need before your first order. The chart shows how many you’ve done, and the list clears every trading day.</p>
+<p>The rule you wrote in your last weekly review sits at the top.</p>
+<a class="guide" href="/?open=checklist">Try it in the demo <svg><use href="#arrow"/></svg></a></div>
+{{_plan.html}}
+</div>
+</section>
+<section id="chart">
+<div class="hour-head"><h2>Keep it on your chart</h2><time>During the session</time></div>
+<p>Press Alt + J and the Journal opens over TradingView. A small label on the chart shows the room left on the account you picked, based on your last import.</p>
+<div class="clip"><video data-clip="chart" muted playsinline loop preload="none" aria-label="The Journal opens over a chart and shows the room left on two accounts"></video><button><svg><use href="#play"/></svg></button></div>
+</section>
+<section id="import">
+<div class="hour-head"><h2>Import your orders</h2><time>After the close</time></div>
+<p>Export your Orders from Tradovate and drop the file in. The Journal pairs your fills into trades, skips what it already has and updates every account.</p>
+<div class="sort" id="sort">
+<div class="sort-stage">
+<ol class="sort-steps" aria-hidden="true"><li><b>14</b> orders</li><li><b>7</b> trades</li><li><b>4</b> accounts</li></ol>
+<div class="sort-board" role="img" aria-label="Fourteen sample orders pair up into seven losing trades. The trades then lower the room left on four accounts: Eval A to 1,841 dollars, Eval B to 710, Eval C to 4,365 and Funded to 2,641."></div>
+</div>
+<button class="jump-less" id="sort-again"><svg><use href="#replay"/></svg>Play again</button>
+</div>
+<dl class="facts"><div><dt>Trade on another platform?</dt><dd>Log the trade by hand from the chart.</dd></div><div><dt>Logged it twice?</dt><dd>Merge a hand-logged trade with its import, so it counts once.</dd></div></dl>
+</section>
+<section class="look">
+<div class="hour-head"><h2>Go over the day</h2><time>After the close</time></div>
+<div class="segmented" data-swap="#accounts,#review,#dashboard" role="group" aria-label="Pages in the Journal"><button aria-pressed="true">Accounts</button><button aria-pressed="false">Trade review</button><button aria-pressed="false">Dashboard</button></div>
+<div id="accounts">
+<p>See evaluations and funded accounts side by side. Amber means an account needs a look.</p>
+<img class="shot" src="/media/accounts-desk.webp" width="2360" height="1560" loading="lazy" alt="Accounts page with three evaluations and one funded account, each with target, drawdown and consistency">
+<dl class="facts"><div><dt>Drawdown</dt><dd>The room left, and whether your limit still moves.</dd></div><div><dt>Target and consistency</dt><dd>How far to go, and your best day against your firm’s rule.</dd></div><div><dt>Copied trades</dt><dd>One trade on four accounts counts once toward your daily limits.</dd></div></dl>
+<p class="fine">Start from a preset for your firm or enter the rules yourself. Check them against your account page, because firms change their rules.</p>
+<a class="guide" href="/?open=accounts">Open the accounts in the demo <svg><use href="#arrow"/></svg></a>
+</div>
+<div id="review" hidden>
+<p>See your entry and exit beside the stop and target you planned. Tag the setup while you still remember why you took it.</p>
+<img class="shot" src="/media/review-desk.webp" width="2360" height="1560" loading="lazy" alt="Trade review: a list of trades beside one short, with its entry, exit, stop and target">
+<dl class="facts"><div><dt>Tags and notes</dt><dd>Mark the setup, what you did well and what you didn’t.</dd></div><div><dt>Screenshots and recap videos</dt><dd>Keep them with the trade.</dd></div><div><dt>Result in dollars or R</dt><dd>R compares the result with what you risked.</dd></div></dl>
+<a class="guide" href="/?open=trades">Open this trade in the demo <svg><use href="#arrow"/></svg></a>
+</div>
+<div id="dashboard" hidden>
+<p>The dashboard has a calendar, a running total and the numbers you choose. Click a day or a number to see the trades behind it.</p>
+<img class="shot" src="/media/dashboard-desk.webp" width="2360" height="1560" loading="lazy" alt="Dashboard for December with net result, win rate, a calendar and a running total">
+</div>
+</section>
+<section id="week">
+<div class="hour-head"><h2>Review the week</h2><time>Friday or Sunday</time></div>
+<div class="pair">
+<div><p>See how your trades added up by day and by tag. In this sample week, two revenge trades cost $213.</p>
+<p>Write one rule for next week. It shows up at the top of your checklist.</p>
+<a class="guide" href="/?open=reviews">Open this week in the demo <svg><use href="#arrow"/></svg></a></div>
+{{_week.html}}
+</div>
+</section>
+</div>
+<nav class="rail" aria-label="On this page">
+<a href="#checklist">Checklist</a><a href="#chart">On your chart</a><a href="#import">Import</a><a href="#accounts">Accounts</a><a href="#review">Trade review</a><a href="#dashboard">Dashboard</a><a href="#week">Weekly review</a>
+</nav>
+</div>
+<section class="band"><div class="wrap">
+<h2>Also included</h2>
+<dl class="also">
+<div><dt>Payouts</dt><dd>Log one and the account balance goes down with it.</dd></div>
+<div><dt>Session clock</dt><dd>Time to the open or close, with the daily limits you set.</dd></div>
+<div><dt>News calendar</dt><dd>This week’s economic events by impact.</dd></div>
+<div><dt>The Vault</dt><dd>Private notes, pictures and videos behind a PIN.</dd></div>
+<div><dt>Share cards</dt><dd>A picture of a trade, day or week to post.</dd></div>
+<div><dt>Backup folder</dt><dd>Copies of your journal in a folder on your computer.</dd></div>
+</dl>
+<div class="last"><div><h2>$20 a month</h2><p>Or $192 a year, 20% off. Runs in Chrome on a desktop or laptop.</p></div><a class="buy" href="/pricing/">See what’s included <svg><use href="#arrow"/></svg></a></div>
+</div></section>
+</main>

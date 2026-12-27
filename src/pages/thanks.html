@@ -1,28 +1,16 @@
-<!-- path: /thanks/ -->
-<!-- noindex: 1 -->
-<!-- title: You're in | The Void -->
-<!-- desc: Your purchase code and next steps for The Void. -->
-
-{{header}}
-<main id="main">
-  <div class="page-head"><div class="wrap"><h1>You're in.</h1><p>Thanks for buying The Void. Three steps and you are set up.</p></div></div>
-  <div class="wrap prose" id="thanks" data-api="https://void-bot.tjavon148.workers.dev">
-    <p id="code-state">Getting your key...</p>
-    <h2>1. Your key for The Void</h2>
-    <p><code id="key" style="display:block;overflow-wrap:anywhere;font-size:.95rem"></code></p>
-    <p><button class="btn ghost" id="copy-key" hidden>Copy key</button></p>
-    <p>Paste this into The Void the first time you open it. Keep it private. Screenshot it or save it somewhere safe in case you need it again.</p>
-    <h2>2. Add it to Chrome</h2>
-    <p><a class="btn primary" href="https://chromewebstore.google.com/detail/the-void/jflmlodafcimbhnbhhegcnhaddolmkme" target="_blank" rel="noopener">Add The Void to Chrome</a></p>
-    <p>Click <strong>Add to Chrome</strong> on the store page and confirm. Then pin The Void, open TradingView, and paste your key from step 1 when it asks. The <a href="/setup/">setup guide</a> walks through the rest. Lost your key later? Write to <a href="mailto:support@gethevoid.com">support@gethevoid.com</a> with the email you paid with, or press <strong>Get my key</strong> in the Discord downloads channel if you have joined.</p>
-    <h2>3. Optional: join the Discord for support and updates</h2>
-    <p><a class="btn ghost js-discord" href="https://discord.gg/gethevoid">Join the Discord</a></p>
-    <p>Accept the agreement, then type <code>/claim</code> in the <strong>get-access</strong> channel and paste this purchase code. It gives you the Buyer role, which unlocks support and the buyers chat. You can do this any time; The Void works without it.</p>
-    <p><strong id="code" style="font-size:1.5rem;letter-spacing:.04em"></strong> <button class="btn ghost" id="copy" hidden>Copy code</button></p>
-    <p>The code works once, for one Discord account.</p>
-    <p>Something looks wrong? Write to <a href="mailto:support@gethevoid.com">support@gethevoid.com</a> with the email you paid with.</p>
-  </div>
+<!-- {"title":"Your key — The Void Journal","desc":"Your key and how to set up The Void Journal.","path":"/thanks/","noindex":true,"private":true,"js":["thanks.js"]} -->
+<main id="content" tabindex="-1">
+<div class="wrap account" id="thanks" data-api="{{api}}">
+<div class="account-head"><h1>You’re in</h1><p id="code-state" role="status">Getting your key…</p></div>
+<section class="own" id="your-key" aria-labelledby="own-title" hidden>
+<div class="own-top"><div><h2 id="own-title">The Void Journal</h2><p id="plan-note" hidden>Your plan renews by itself until you cancel. Change your card or cancel any time from <a href="/manage/">Manage your plan</a>.</p></div>
+<a class="buy" href="{{store}}" target="_blank" rel="noopener">Add to Chrome <svg><use href="#arrow"/></svg></a></div>
+<div class="key"><label for="key">Your key</label>
+<div class="key-row"><input id="key" type="password" readonly autocomplete="off" spellcheck="false"><button class="watch" id="show" aria-pressed="false">Show</button><button class="watch" id="copy-key">Copy</button></div>
+<p class="fine" id="copied" role="status">Paste it once, the first time the Journal opens on TradingView. Keep it private.</p></div>
+</section>
+<section class="line"><h2>Get set up</h2><div><ol class="mini"><li>Copy your key</li><li>Add the Journal to Chrome</li><li>Open a TradingView chart and paste your key</li><li>Import your Tradovate orders</li></ol><a class="guide" href="/help/#setup">Full setup guide <svg><use href="#arrow"/></svg></a></div></section>
+<section class="line"><h2>Keep this page</h2><p>Bookmark it. It always shows your key, so treat the address like the key itself.</p></section>
+<section class="line"><h2>Help</h2><p>Something looks wrong? Email <a href="mailto:support@gethevoid.com">support@gethevoid.com</a> from the address you paid with.</p></section>
+</div>
 </main>
-{{footer}}
-<script src="/js/site.js"></script>
-<script src="/js/thanks.js"></script>

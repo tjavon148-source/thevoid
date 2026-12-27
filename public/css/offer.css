@@ -1,0 +1,67 @@
+/* The buy section: the offer on the left, the product running off the right edge. */
+#get{text-align:left;padding:clamp(88px,9vw,136px) 0;overflow:hidden;background:radial-gradient(ellipse 60% 80% at 78% 50%,var(--raise),var(--band) 72%)}
+.offer{width:min(84%,1240px);margin:auto;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
+.price{display:flex;align-items:center;gap:18px;margin:24px 0 32px}
+.price b{font-size:clamp(68px,6.4vw,100px);line-height:.95;font-weight:500;letter-spacing:-.055em;color:var(--cta)}
+.price span{color:#b9bdc1;font-size:18px;line-height:1.35}
+.offer h3{font-size:19px;letter-spacing:-.02em;line-height:1.3}
+.included{list-style:none;margin:12px 0 32px;padding:0}
+.included li{position:relative;padding:11px 0 11px 30px;border-bottom:1px solid var(--line);color:#cfd2d4;font-size:17px;line-height:1.4}
+.included li:before{content:"";position:absolute;left:3px;top:17px;width:11px;height:6px;border:solid var(--gold);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+#get .buy{margin:0}
+#get p.for-one{font-size:15px;max-width:none;margin:16px 0 0;color:#b9bdc1}
+.offer .terms-note{margin-top:4px}
+/* wide enough to read, and it leaves the page on the right like a window you could pull closer */
+.offer-shot{width:max(100%,min(1020px,64vw));border-radius:18px;overflow:hidden;outline:1px solid #ffffff2e;box-shadow:0 30px 90px #000a}
+.offer-shot img{display:block;width:100%;height:auto}
+@media(max-width:800px){
+  #get{padding:72px 0 64px}
+  .offer{display:flex;flex-direction:column;align-items:stretch;gap:40px;width:88%;max-width:540px}
+  .price{margin:18px 0 26px}
+  .included li{font-size:16px}
+  #get .buy{width:100%}
+  .offer-shot{width:172%;border-radius:14px}
+}
+@media(min-width:801px){
+  .offer h2{font-size:clamp(40px,4.1vw,64px);white-space:nowrap}
+}
+@media(min-width:801px) and (max-height:800px){
+  #get{padding:72px 0}
+  .offer h2{font-size:44px}
+  .price{margin:14px 0 18px}.price b{font-size:64px}.price span{font-size:16px}
+  .included{margin:6px 0 22px}.included li{padding:7px 0 7px 28px;font-size:16px}.included li:before{top:13px}
+}
+/* Short laptops: less heading, more film. */
+@media(min-width:801px) and (min-height:621px) and (max-height:740px){
+  #tour{--film-width:min(92vw,calc((100svh - 232px)*1.778))}
+  .theater{padding:92px 0 10px}
+  .tour-copy{margin-bottom:12px}.tour-copy h2{font-size:30px}.tour-copy p{margin-top:4px;font-size:15px}
+}
+/* On Home the offer sits in a glass bubble, with the picture running off its right and bottom edges */
+#get.pane{padding:clamp(40px,4vw,60px) 6%;background:none;border:0}
+#get .offer.bubble{width:min(100%,1080px);max-width:none;padding:0 0 0 48px;overflow:hidden;display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:clamp(28px,4vw,52px);align-items:stretch}
+.bubble .offer-copy{padding:40px 0}
+.offer.bubble h2{font-size:clamp(32px,3vw,40px);line-height:1.1}
+.bubble .price{margin:14px 0 20px}.bubble .price b{font-size:68px}.bubble .price span{font-size:17px}
+.bubble .included{margin:6px 0 24px}.bubble .included li{font-size:16px;padding:9px 0 9px 28px}.bubble .included li:before{top:15px}
+#get .offer .terms-note{color:#b4b9bc}.offer .terms-note a{white-space:nowrap}
+.bubble .offer-shot{position:relative;width:auto;margin-top:40px;border-radius:16px 0 0;overflow:hidden;box-shadow:0 0 60px #0009}
+.bubble .offer-shot img{position:absolute;left:0;top:0;width:auto;height:100%;min-width:880px;max-width:none;object-fit:cover;object-position:0 0}
+@media(max-width:800px){
+  #get.pane{padding:32px 6%}
+  #get .offer.bubble{display:block;padding:0 0 0 24px}
+  .bubble .offer-copy{padding:26px 24px 28px 0}
+  .bubble .price b{font-size:60px}
+  .bubble .offer-shot{margin-top:0;height:300px}.bubble .offer-shot img{width:560px;min-width:0;height:auto}
+}
+/* The picture sits inside the box, with the glass showing on every side */
+#get .offer.bubble{padding:0 32px 0 48px}
+.bubble .offer-shot{margin:32px 0;border-radius:18px;outline:0;border:1px solid #ffffff3d;box-shadow:0 18px 50px #0008}
+@media(max-width:800px){
+  #get .offer.bubble{padding:0 24px 24px}
+  .bubble .offer-copy{padding-right:0}
+  .bubble .offer-shot{margin:0;height:260px;border-radius:14px}
+}
+/* The picture is shot to fit: always its full width, only the bottom runs out of the frame */
+.bubble .offer-shot img{width:100%;min-width:0;height:auto}
+@media(max-width:1270px){.bubble .offer-shot{height:auto;aspect-ratio:500/790;align-self:center}}

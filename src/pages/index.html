@@ -1,0 +1,140 @@
+<!-- {"title":"The Void Journal — On your chart","desc":"A trading journal for prop firm futures traders. Track drawdown across accounts and review trades without leaving TradingView.","css":["panel.css","offer.css"],"head":"_intro.html","before":"_arrival.html","js":["motion.js","panel.js","home.js","tour.js"],"path":"/"} -->
+<main id="home">
+<div id="content" tabindex="-1"></div>
+<div class="ambient" aria-hidden="true"><canvas></canvas></div>
+<section class="hero">
+<div class="intro">
+<div class="eyebrow"><i></i>For prop firm futures traders</div>
+<h1>Your journal.<br><em>On your chart.</em></h1>
+<p>Track drawdown across accounts and review trades without leaving TradingView.</p>
+<div class="actions">
+<a class="buy" href="#get">Get the Journal <svg><use href="#arrow"/></svg></a>
+<a class="watch" href="#tour"><svg><use href="#play"/></svg>Watch demo</a>
+</div>
+{{_send.html}}
+</div>
+<div class="dock">
+<div class="dock-head">
+<div class="tools">
+<button class="pill" aria-controls="journal" aria-expanded="true" aria-label="Toggle Journal" title="Toggle Journal (Alt + J)"><svg><use href="#v"/></svg><span>The Void<small>Room $710</small></span></button>        <button class="b" id="gear" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button>
+        <button class="b" id="plus" title="Log a trade" aria-label="Log a trade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<button class="reset-demo" title="Reset sample Journal" aria-label="Reset sample Journal">Sample data <svg><use href="#replay"/></svg></button>
+</div>
+<div id="journal">
+<iframe title="Interactive Journal · Sample data" src="/sample/"></iframe>
+</div>
+</div><a class="down" href="#room" aria-label="Keep reading"><svg><use href="#arrow"/></svg></a>
+</section>
+<section id="room" aria-labelledby="room-title">
+<div class="wrap feature-layout">
+<div class="room-copy">
+<h2 id="room-title">Know the room left on every account</h2>
+<p>Import your orders and see how far each account is from its drawdown limit. Pick one here and its number moves to the chart above.</p>
+<div class="links"><button class="jump" data-view="accounts">See it on the chart <svg><use href="#arrow"/></svg></button>
+<a class="guide" href="/features/#accounts">What it tracks <svg><use href="#arrow"/></svg></a></div>
+</div>
+<figure aria-label="Drawdown example" class="accounts-figure">
+<figcaption>Room to drawdown <small>Sample accounts</small></figcaption>
+<div class="featured-number" aria-live="polite"><b>$710</b> <span>left on Eval B</span></div>
+<div class="barset" role="group" aria-label="Choose the account shown on the chart">
+<button aria-pressed="false" data-name="Eval A" data-balance="50849" data-room="1841"><span>Eval A <small>50K</small></span><i style="--fill:42.18%"></i><b>$1,841</b></button>
+<button aria-pressed="true" data-name="Eval B" data-balance="48880" data-room="710"><span>Eval B <small>50K</small></span><i style="--fill:16.27%"></i><b>$710</b></button>
+<button aria-pressed="false" data-name="Eval C" data-balance="151431" data-room="4365"><span>Eval C <small>150K</small></span><i style="--fill:100.00%"></i><b>$4,365</b></button>
+<button aria-pressed="false" data-name="Funded" data-balance="100157" data-room="2641"><span>Funded <small>100K</small></span><i style="--fill:60.50%"></i><b>$2,641</b></button>
+</div>
+<div class="account-math"><span>Balance <b>$48,880</b></span><span>Drawdown limit <b>$48,170</b></span><span>Room left <b>$710</b></span></div>
+<p>Based on closed trades at your last import.</p>
+</figure>
+</div>
+</section>
+<section id="tour" aria-label="Journal walkthrough">
+<div class="theater">
+<div class="tour-copy" aria-live="polite" aria-atomic="true">
+<h2>Stay on your chart</h2>
+<p>Press Alt + J to see the room left on each account.</p>
+</div>
+<div class="player">
+<div class="movies">
+<video muted playsinline preload="none" data-film="chart" aria-label="The Journal opens on a chart" class="current"></video>
+<video muted playsinline preload="none" data-film="import" aria-label="Importing fictional Tradovate orders" aria-hidden="true"></video>
+<video muted playsinline preload="none" data-film="dash" aria-label="Reviewing a sample trading day" aria-hidden="true"></video>
+</div>
+<div class="film-console">
+<button class="playback" aria-label="Play"><svg><use href="#play"/></svg></button>
+<div class="chapters" role="group" aria-label="Walkthrough chapters">
+<button aria-pressed="true"><span><time>09:30</time>On chart</span><i></i></button>
+<button aria-pressed="false"><span><time>16:00</time>Import</span><i></i></button>
+<button aria-pressed="false"><span><time>16:05</time>Review</span><i></i></button>
+</div>
+<button class="full-film" aria-label="Full screen" title="Full screen"><svg><use href="#expand"/></svg></button>
+</div>
+</div>
+</div>
+</section>
+<div class="end">
+<section class="pane more" aria-labelledby="more-title">
+<div class="bubble wide">
+<h2 id="more-title">Also in the Journal</h2>
+<div class="rows">
+<a href="/features/#review"><b>Trade review</b><span>Your entry and exit beside the stop and target you planned</span><svg><use href="#arrow"/></svg></a>
+<a href="/features/#week"><b>Weekly reviews</b><span>How the week added up by day and by tag</span><svg><use href="#arrow"/></svg></a>
+<a href="/features/#checklist"><b>Pre-session checklist</b><span>Your own checks, reset every trading day</span><svg><use href="#arrow"/></svg></a>
+<a href="/features/"><b>All features</b><span>A full trading day in the Journal</span><svg><use href="#arrow"/></svg></a>
+</div>
+</div>
+</section>
+<section class="pane compare" id="compare" aria-labelledby="compare-title">
+<div class="bubble wide">
+<div class="compare-side">
+<h2 id="compare-title">Compared with TradeZella</h2>
+<p>Four accounts for one year:</p>
+<dl class="year"><div><dt>The Void, paid yearly</dt><dd>$192</dd><i></i></div><div><dt>TradeZella Pro, paid yearly</dt><dd>$531</dd><i></i></div></dl>
+</div>
+<div>
+<table>
+<thead><tr><td></td><th scope="col">The Void</th><th scope="col">TradeZella</th></tr></thead>
+<tbody>
+<tr><th scope="row">Price</th><td>$20 a month, or <span class="keep">$192 a year</span></td><td>From $35 a month, or $315 a year</td></tr>
+<tr><th scope="row">Four active accounts</th><td>Included</td><td>Needs Pro: $59 a month, or $531 a year</td></tr>
+<tr><th scope="row">Getting trades in</th><td>Import your Tradovate orders or log by hand</td><td>Syncs by itself with 500+ brokers and prop firms</td></tr>
+<tr><th scope="row">Where it opens</th><td>On your TradingView chart, in desktop Chrome</td><td>In its own web app</td></tr>
+<tr><th scope="row">Backtesting and AI</th><td>No</td><td>Yes, the amount depends on the plan</td></tr>
+</tbody>
+</table>
+<div class="pick"><p><b>Pick TradeZella</b> if you want automatic syncing, backtesting or AI.</p><p><b>Pick The Void</b> if you trade several prop accounts and want your journal on the chart for less.</p></div>
+<p class="fine">TradeZella’s prices and features are from <a href="https://www.tradezella.com/pricing" target="_blank" rel="noopener">its pricing page</a> on December 26, 2026, and may have changed. We aren’t connected with TradeZella.</p>
+</div>
+</div>
+</section>
+<section id="get" class="pane" aria-labelledby="get-title">
+<div class="duo">
+<div class="offer bubble wide">
+<div class="offer-copy">
+<h2 id="get-title">The Void Journal</h2>
+{{_billing.html}}
+<div class="price" role="status"><b>$20</b><span>a month, plus sales tax where it applies.<br>Cancel any time.</span></div>
+<h3>What you get</h3>
+<ul class="included">
+<li>Room to drawdown and profit target for every prop account</li>
+<li>Tradovate order import, plus trades logged by hand</li>
+<li>A calendar, trade reviews and weekly reviews</li>
+<li>A pre-session checklist beside your chart</li>
+<li>Trades and notes stored in your own browser</li>
+</ul>
+{{purchase}}
+<p class="renews">{{#selling}}$20 today, then{{/selling}}{{^selling}}Not on sale yet. When it opens: $20 to start, then{{/selling}} $20 every month until you cancel. {{#signin}}Cancel from your account or by email.{{/signin}}{{^signin}}Cancel on Stripe or by email.{{/signin}} You can still read, edit and export your trades afterwards.</p>
+{{_send.html}}
+<p class="for-one">For one person on desktop Chrome.</p>
+<div class="terms-note">Refunds are handled case by case, by the owner or by Link, the Stripe service that sells the plan. <a href="/refunds/">Refund policy</a></div>
+</div>
+<div class="offer-shot"><picture><source media="(max-width:1620px)" srcset="/media/dashboard-slim.webp" width="1000" height="2080"><img src="/media/dashboard-tall.webp" width="1400" height="2080" loading="lazy" alt="The Journal’s dashboard, with the month’s result, a calendar of every trading day and a total per week, in sample data"></picture></div>
+</div>
+<aside class="maker bubble" aria-labelledby="maker-title">
+<h2 id="maker-title">Made by a futures trader</h2>
+<p>The Void is made by a futures day trader, for how prop accounts really work: several at once, the same trade copied across them, and a drawdown limit on each.</p>
+<p>Something wrong or missing? Email <a href="mailto:support@gethevoid.com">support@gethevoid.com</a> and it reaches the person who makes it.</p>
+</aside>
+</div>
+</section>
+</div>
+</main>
