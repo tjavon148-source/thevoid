@@ -82,7 +82,7 @@ const JS = String.raw`
   function refresh() { return ask('data').then(function (d) { D = d; draw(); }); }
   function getVisits() {
     var n = days; if (V[n]) return; V[n] = { wait: true };
-    ask('visits', { days: n }).then(function (v) { V[n] = v; }, function (e) { V[n] = { error: e.message }; }).then(function () { if (D && page !== 'people') draw(); });
+    ask('visits', { days: n }).then(function (v) { V[n] = v; }, function (e) { V[n] = { error: e.message }; }).then(function () { if (D && page !== 'people' && page !== 'partners') draw(); });
   }
 
   // ---- Pieces ----
@@ -120,7 +120,7 @@ const JS = String.raw`
   function home() {
     var v = V[days] || { wait: true }, ok = v.days;
     return [h('div', { 'class': 'top' }, h('h1', null, new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })), seg()), h('div', { 'class': 'gap' },
-      h('section', { 'class': 'panel' }, h('h2', null, 'Needs you'), D.needs.length ? D.needs.map(todo) : h('p', { 'class': 'mut' }, 'Nobody right now. Failed cards, people leaving and new buyers show up here.')),
+      h('section', { 'class': 'panel' }, h('h2', null, 'Needs you'), D.needs.length + due().length ? D.needs.map(todo).concat(due().map(pay)) : h('p', { 'class': 'mut' }, 'Nobody right now. Failed cards, people leaving, new buyers and affiliates to pay show up here.')),
       h('section', { 'class': 'panel stats' }, [[dollars(D.money.month), 'a month, yearly plans spread out'], [D.money.on, D.money.on === 1 ? 'plan running' : 'plans running'], [plans(), 'new in ' + days + ' days'], [D.money.leaving, 'leaving']].map(function (s) { return h('div', null, h('b', null, String(s[0])), h('span', null, s[1])); })),
       h('div', { 'class': 'two' }, h('section', { 'class': 'panel' }, h('h2', null, ok ? count(v.visits, 'website visit', 'website visits') : 'Website visits'), ok ? cols(v) : noVisits(v)), h('section', { 'class': 'panel' }, h('h2', null, 'From visit to buyer'), ok ? journey(v) : h('p', { 'class': 'mut' }, 'Needs the website visits.'))),
       h('section', { 'class': 'panel' }, h('div', { 'class': 'top in' }, h('h2', null, 'Newest people'), btn('See everyone', 'btn', function () { go('people'); })), D.people.length ? table(D.people.slice(0, 5)) : h('p', { 'class': 'mut' }, 'Your first buyer shows up here.')))];
@@ -139,19 +139,19 @@ const JS = String.raw`
       h('div', { 'class': 'four' }, [['Countries', bars(v.countries)], ['Devices', bars(v.devices)]].map(function (s) { return h('section', { 'class': 'panel' }, h('h2', null, s[0]), s[1]); })),
       h('p', { 'class': 'mut sm' }, 'From Cloudflare, without bots. Your own visits count too. It counts visits without following anyone, so it can’t say which visitor became which buyer. Its days start at midnight UTC.')) : h('section', { 'class': 'panel' }, h('h2', null, 'Visits'), noVisits(v))];
   }
-  function go(p) { page = p; draw(); scrollTo(0, 0); }
+  function go(p) { page = p; draw(); scrollTo(0, 0); if (p === 'partners') recount(0); }
   function draw() {
-    if (!D) return; if (page !== 'people') getVisits();
-    app.replaceChildren(h('div', { 'class': 'shell' }, h('div', { 'class': 'side' }, h('div', { 'class': 'brand' }, 'The Void'), h('nav', { 'aria-label': 'Admin' }, [['home', 'Today'], ['people', 'People'], ['site', 'Website']].map(function (n) { return h('button', { type: 'button', 'aria-current': page === n[0] ? 'page' : null, on: { click: function () { go(n[0]); } } }, n[1]); })),
-      h('div', { 'class': 'low' }, btn('Check Stripe', 'link', stripe), btn('Sign out', 'link', function (e) { busy(e.currentTarget, function () { return ask('out').then(gate); }); }))), h('main', null, { home: home, people: people, site: site }[page]())));
+    if (!D) return; if (page !== 'people' && page !== 'partners') getVisits();
+    app.replaceChildren(h('div', { 'class': 'shell' }, h('div', { 'class': 'side' }, h('div', { 'class': 'brand' }, 'The Void'), h('nav', { 'aria-label': 'Admin' }, [['home', 'Today'], ['people', 'People'], ['partners', 'Affiliates'], ['site', 'Website']].map(function (n) { return h('button', { type: 'button', 'aria-current': page === n[0] ? 'page' : null, on: { click: function () { go(n[0]); } } }, n[1]); })),
+      h('div', { 'class': 'low' }, btn('Check Stripe', 'link', stripe), btn('Sign out', 'link', function (e) { busy(e.currentTarget, function () { return ask('out').then(gate); }); }))), h('main', null, { home: home, people: people, partners: partners, site: site }[page]())));
   }
 
   // ---- The side panel ----
   function show(title) { shown = null; dlg.setAttribute('aria-label', title); dlg.replaceChildren.apply(dlg, [btn('Close', 'btn x', function () { dlg.close(); }), h('h1', null, title)].concat([].slice.call(arguments, 1).flat().filter(Boolean), dlg.querySelector('.toast') || [])); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; }
   dlg.addEventListener('click', function (e) { if (e.target === dlg) { var r = dlg.getBoundingClientRect(); if (e.clientX < r.left) dlg.close(); } });
-  dlg.addEventListener('close', function () { shown = null; dlg.replaceChildren(); if (D) draw(); });
+  dlg.addEventListener('close', function () { if (dlg.open) return; shown = null; dlg.replaceChildren(); if (D) draw(); });
 
-  function copy(key, b) { return navigator.clipboard.writeText(key).then(function () { b.textContent = 'Copied'; toast('Key copied. Send it to them privately.'); }, function () { toast('Your browser blocked copying. Press it once more.'); }); }
+  function copy(key, b, said) { return navigator.clipboard.writeText(key).then(function () { b.textContent = 'Copied'; toast(said || 'Key copied. Send it to them privately.'); }, function () { toast('Your browser blocked copying. Press it once more.'); }); }
   function keys(p, b) {
     return busy(b, function () { return ask('key', { id: p.id }).then(function (d) {
       var good = d.found.filter(function (x) { return x.key; });
@@ -178,7 +178,7 @@ const JS = String.raw`
     var facts = { name: name, from: from, talked: talked }; if (own) facts.email = email;
     show(called(p),
       p.email && called(p) !== p.email ? h('p', { 'class': 'mut' }, p.email) : null,
-      p.has.map(function (x) { return h('div', { 'class': 'has' }, h('b', null, x.what), st(x), h('span', { 'class': 'mut sm' }, (x.what === 'Free key' ? 'Given ' : 'Bought ') + when(x.since, true)), h('span', { 'class': 'mut sm' }, next(x)), x.stripe ? h('a', { 'class': 'btn', href: 'https://dashboard.stripe.com/' + x.stripe, target: '_blank', rel: 'noopener noreferrer' }, 'Open in Stripe') : null); }),
+      p.has.map(function (x) { return h('div', { 'class': 'has' }, h('b', null, x.what), st(x), h('span', { 'class': 'mut sm' }, (x.what === 'Free key' ? 'Given ' : 'Bought ') + when(x.since, true) + (x.ref ? ', sent by ' + x.ref : '')), h('span', { 'class': 'mut sm' }, next(x)), x.stripe ? h('a', { 'class': 'btn', href: 'https://dashboard.stripe.com/' + x.stripe, target: '_blank', rel: 'noopener noreferrer' }, 'Open in Stripe') : null); }),
       h('div', { 'class': 'acts' }, p.has.length ? btn('Copy their key', 'btn go', function (e) { keys(p, e.currentTarget); }) : null, mail(p, 'Email')),
       h('form', { on: { submit: again(function () { return { note: note.value }; }, 'Note added.') } }, h('h2', null, 'Notes'), h('label', null, 'What did they ask for?', note), h('button', { 'class': 'btn' }, 'Add note')),
       p.notes.length ? h('ul', { 'class': 'time' }, p.notes.map(function (n) { return h('li', null, h('span', { 'class': 'mut num' }, when(n.ts)), h('span', null, n.text), btn('Remove', 'link', function (e) { var b = e.currentTarget; if (b.textContent !== 'Sure?') { b.textContent = 'Sure?'; return; } again(function () { return { drop: n.id }; }, 'Note removed.')(e); })); })) : null,
@@ -197,6 +197,52 @@ const JS = String.raw`
       var x = d.found[0], p = mine(who.value.trim().toLowerCase().replace(/\s+/g, ' ')); if (!p.has.some(function (y) { return y.what === 'Free key'; })) p.has.push({ what: 'Free key', state: 'active', since: Date.now(), stripe: null }); show('Free key for ' + who.value.trim(), h('p', { 'class': 'mut' }, x.state === 'new' ? 'Made just now.' : 'You made this one before, so it’s the same key.'), h('div', { 'class': 'acts' }, btn('Copy the key', 'btn go', function (ev) { copy(x.key, ev.currentTarget); })));
     }); }); } } }, h('label', null, 'Who it’s for: an email or a name', who), h('button', { 'class': 'btn go' }, 'Make the key')));
     who.focus();
+  }
+  // ---- Affiliates ----
+  function due() { return D.partners.filter(function (a) { return a.owed > 0; }); }
+  function pay(a) { return h('div', { 'class': 'todo' }, h('span', { 'class': 'st hello' }, h('i')), h('p', null, h('button', { type: 'button', 'class': 'n', on: { click: function () { partner(a.code); } } }, a.name), h('br'), h('span', { 'class': 'mut' }, dollars(a.owed) + ' is ready to pay out.')), btn('See it', 'btn', function () { partner(a.code); }), h('span')); }
+  // Stripe is asked about a few sales at a time, so a long list takes a few rounds.
+  var counting = false, trouble = false, recent = [];
+  // Cloudflare's storage can take a minute to give a change back. Until then what you just did is put on top, so a payout you wrote down never looks unpaid.
+  function did(fix) { recent.push({ at: Date.now(), fix: fix }); fix(D.partners); }
+  function latest(list) { recent = recent.filter(function (r) { return Date.now() - r.at < 180e3; }); recent.forEach(function (r) { r.fix(list); }); return list; }
+  function at(list, code, then) { var a = list.find(function (x) { return x.code === code; }); if (a) then(a); }
+  function recount(turn, from) {
+    if (counting && !turn) return; counting = true; trouble = false; if (!turn && page === 'partners') draw();
+    ask('partners', { from: from || 0 }).then(function (d) { if (!D) { counting = false; return; } D.partners = latest(d.partners); trouble = d.failed; if (d.next && turn < 60) return recount(turn + 1, d.next); counting = false; if (page === 'partners' && !dlg.open) draw(); }, function (e) { counting = false; trouble = true; if (D && page === 'partners' && !dlg.open) { draw(); toast(e.message); } });
+  }
+  function partners() {
+    var l = D.partners;
+    return [h('div', { 'class': 'top' }, h('h1', null, 'Affiliates'), btn('Add an affiliate', 'btn go', invite)), h('div', { 'class': 'gap' },
+      h('p', { 'class': 'mut' }, counting ? 'Checking payments and refunds at Stripe...' : trouble ? 'Stripe didn’t answer, so these numbers may be behind. Check again before you pay anyone.' : 'Checked against Stripe just now. Money counts 30 days after each payment, and refunds are already taken off.'),
+      l.length ? h('section', { 'class': 'panel stats' }, [[dollars(l.reduce(function (n, a) { return n + Math.max(0, a.owed); }, 0)), 'ready to pay out'], [dollars(l.reduce(function (n, a) { return n + a.waiting; }, 0)), 'waiting 30 days'], [dollars(l.reduce(function (n, a) { return n + a.paid; }, 0)), 'paid so far'], [l.reduce(function (n, a) { return n + a.customers; }, 0), 'customers sent']].map(function (s) { return h('div', null, h('b', null, String(s[0])), h('span', null, s[1])); })) : null,
+      h('section', { 'class': 'panel' }, l.length ? h('table', null, h('thead', null, h('tr', null, h('th', null, 'Name'), h('th', { 'class': 'hide' }, 'Code'), h('th', { 'class': 'hide' }, 'Link opened'), h('th', null, 'Customers'), h('th', null, 'Ready to pay'), h('th', { 'class': 'hide' }, 'Waiting'), h('th', { 'class': 'hide' }, 'Paid'))),
+        h('tbody', null, l.map(function (a) { return h('tr', { 'class': 'r', on: { click: function () { partner(a.code); } } }, h('td', null, h('button', { type: 'button' }, a.name), a.off ? h('span', { 'class': 'mut' }, ' (stopped)') : null), h('td', { 'class': 'hide' }, a.code), h('td', { 'class': 'hide num' }, a.clicks === null ? '' : String(a.clicks)), h('td', { 'class': 'num' }, String(a.customers)), h('td', { 'class': 'num' }, dollars(a.owed)), h('td', { 'class': 'hide num' }, dollars(a.waiting)), h('td', { 'class': 'hide num' }, dollars(a.paid))); }))) : h('p', { 'class': 'mut' }, 'No affiliates yet. Add someone and you get a message to send them, with their link and sign-in.')))];
+  }
+  function welcome(a, password, title) {
+    var home = a.link.split('/go/')[0], text = 'Hi ' + a.name.split(' ')[0] + ', here is your affiliate link for The Void:\n' + a.link + '\n\nSee your sales and payouts here:\n' + home + '/signin/#affiliates\nCode: ' + a.code + '\nPassword: ' + password + '\n\nYou earn ' + a.rate + '% of what each new customer pays in their first 12 months. When you post, please say “I earn a commission if you buy through my link”, and don’t promise profits. The full terms: ' + home + '/affiliate-terms/';
+    show(title, h('p', { 'class': 'mut' }, 'The password is in the message and is only shown this once. If it gets lost, make a new one.'), h('div', { 'class': 'acts' }, btn('Copy the message for them', 'btn go', function (e) { copy(text, e.currentTarget, 'Message copied. Send it to them privately.'); }), mail(a, 'Email them', 'Your affiliate link for The Void')));
+  }
+  function invite() {
+    var name = h('input', { required: true, maxlength: 100, autocomplete: 'off' }), email = h('input', { type: 'email', required: true, maxlength: 200, autocomplete: 'off' }), code = h('input', { required: true, minlength: 3, maxlength: 20, autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false' });
+    show('Add an affiliate', h('form', { on: { submit: function (e) { e.preventDefault(); busy(e.submitter, function () { return ask('partner', { do: 'add', name: name.value, email: email.value, code: code.value }).then(function (d) { did(function (l) { if (!l.some(function (x) { return x.code === d.partner.code; })) l.unshift(d.partner); }); welcome(d.partner, d.password, d.partner.name + ' is in'); }); }); } } },
+      h('label', null, 'Name', name), h('label', null, 'Email', email), h('label', null, 'Code, the end of their link (letters, numbers, dashes)', code), h('p', { 'class': 'mut sm' }, 'They earn 30% of what each new customer pays in their first 12 months.'), h('button', { 'class': 'btn go' }, 'Add')));
+    name.focus();
+  }
+  var LINE = { new: 'Not counted yet', waiting: 'Waiting', ready: 'Cleared', returned: 'Money went back', check: 'Check this one in Stripe' };
+  function partner(code) {
+    var a = D.partners.find(function (x) { return x.code === code; }); if (!a) return;
+    var amount = h('input', { inputmode: 'decimal', autocomplete: 'off', value: a.owed > 0 ? (a.owed / 100).toFixed(2) : '' });
+    function act(b, body, then) { busy(b, function () { return ask('partner', Object.assign({ code: code }, body)).then(then); }); }
+    function sure(text, work) { return btn(text, 'link', function (e) { var b = e.currentTarget; if (b.textContent !== 'Sure?') { b.textContent = 'Sure?'; return; } work(b); }); }
+    show(a.name, h('p', { 'class': 'mut' }, a.link.replace('https://', '') + (a.off ? ' (stopped)' : '')),
+      h('div', { 'class': 'acts' }, btn('Copy their link', 'btn', function (e) { copy(a.link, e.currentTarget, 'Link copied.'); }), mail(a, 'Email')),
+      h('div', { 'class': 'has' }, [['Ready to pay', dollars(a.owed)], ['Waiting 30 days', dollars(a.waiting)], ['Paid so far', dollars(a.paid)], ['Customers', a.customers + ', ' + a.running + ' still on a plan'], ['Link opened, last 30 days', a.clicks === null ? 'Not known' : String(a.clicks)]].flatMap(function (r) { return [h('span', { 'class': 'mut' }, r[0]), h('b', { 'class': 'num' }, r[1])]; })),
+      a.owed < 0 ? h('p', { 'class': 'mut' }, 'Someone got their money back after you paid this affiliate. It comes off the next payout by itself.') : null,
+      h('form', { on: { submit: function (e) { e.preventDefault(); var v = amount.value.trim().replace(/^\$/, ''), cents = /^\d+(\.\d{1,2})?$/.test(v) ? Math.round(Number(v) * 100) : 0; act(e.submitter, { do: 'paid', cents: cents }, function (d) { did(function (l) { at(l, code, function (x) { if (x.payouts.some(function (y) { return y.id === d.payout.id; })) return; x.payouts.unshift(d.payout); x.paid += cents; x.owed -= cents; }); }); partner(code); toast('Payout written down.'); }); } } }, h('h2', null, 'Write down a payout'), h('p', { 'class': 'mut' }, 'Send the money yourself first. This only keeps track of it.' + (a.payouts.length ? '' : ' Before the first one, get their tax form: a W-9 in the US, a W-8BEN outside it.')), h('label', null, 'Dollars you sent', amount), h('button', { 'class': 'btn' }, 'Write it down')),
+      a.payouts.length ? h('ul', { 'class': 'time' }, a.payouts.map(function (p) { return h('li', null, h('span', { 'class': 'mut num' }, when(p.ts)), h('span', null, dollars(p.cents)), sure('Remove', function (b) { act(b, { do: 'unpaid', id: p.id }, function () { did(function (l) { at(l, code, function (x) { if (!x.payouts.some(function (y) { return y.id === p.id; })) return; x.payouts = x.payouts.filter(function (y) { return y.id !== p.id; }); x.paid -= p.cents; x.owed += p.cents; }); }); partner(code); toast('Removed.'); }); })); })) : null,
+      h('h2', null, 'Sales'), a.lines.length ? h('ul', { 'class': 'time' }, a.lines.slice(0, 100).map(function (l) { return h('li', null, h('span', { 'class': 'mut num' }, when(l.at)), h('span', null, person(l.who) ? h('button', { type: 'button', on: { click: function () { open(l.who); } } }, l.who) : l.who, h('br'), h('span', { 'class': 'mut sm' }, (l.plan ? l.plan + '. ' : '') + (l.state === 'waiting' ? 'Clears ' + when(l.ready) : LINE[l.state]))), h('span', { 'class': 'num' }, l.cut === null ? '' : dollars(l.cut))); })) : h('p', { 'class': 'mut' }, 'Nobody has bought through their link yet.'),
+      h('h2', null, 'Their account'), h('div', { 'class': 'acts' }, sure('Make a new password', function (b) { act(b, { do: 'password' }, function (d) { welcome(a, d.password, 'New password for ' + a.name); }); }), sure(a.off ? 'Start their link again' : 'Stop their link', function (b) { act(b, { do: a.off ? 'on' : 'off' }, function () { var off = !a.off; did(function (l) { at(l, code, function (x) { x.off = off; }); }); partner(code); toast(off ? 'Stopped. New customers don’t count. Old ones still do.' : 'Their link counts again.'); }); })));
   }
   function stripe(e) { var b = e.currentTarget; busy(b, function () { return ask('check').then(function (d) { show(d.ok ? 'Stripe works' : 'Something is not right', h('ul', { 'class': 'time' }, d.lines.map(function (l) { return h('li', null, h('span'), h('span', null, l)); }))); }); }); }
   load();

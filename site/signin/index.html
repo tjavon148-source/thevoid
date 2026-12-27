@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#08090b">
-<meta name="description" content="Sign in to find your key, plan and receipts.">
+<meta name="description" content="Your plan and receipts, or your affiliate page.">
 <title>Sign in — The Void</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://gethevoid.com/signin/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="The Void"><meta property="og:title" content="Sign in — The Void"><meta property="og:description" content="Sign in to find your key, plan and receipts."><meta property="og:url" content="https://gethevoid.com/signin/"><meta property="og:image" content="https://gethevoid.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="The Void"><meta property="og:title" content="Sign in — The Void"><meta property="og:description" content="Your plan and receipts, or your affiliate page."><meta property="og:url" content="https://gethevoid.com/signin/"><meta property="og:image" content="https://gethevoid.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-512.png">
 <link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/main.css?v=47f786b9">
-<script defer src="/js/site.js?v=21f3f3b6"></script>
+<link rel="stylesheet" href="/css/main.css?v=717ba828">
+<script defer src="/js/site.js?v=3320f04c"></script>
+<script defer src="/js/affiliates.js?v=a522e863"></script>
 <script>
 // Where the visitor came from decides which way the page slides in.
 {
@@ -49,9 +50,9 @@
 
 <a class="skip" href="#content">Skip to content</a>
 <header>
-<a class="brand" href="/"><svg><use href="#v"/></svg><span class="brand-name">The Void</span><span class="here" aria-hidden="true">Your plan</span></a>
+<a class="brand" href="/"><svg><use href="#v"/></svg><span class="brand-name">The Void</span><span class="here" aria-hidden="true">Sign in</span></a>
 <button class="menu-toggle" aria-controls="navigation" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
-<nav id="navigation" aria-label="Main navigation"><a href="/" data-tip="Home"><svg class="ico"><use href="#i-index"/></svg><span class="word">Home</span></a><a href="/features/" data-tip="Features"><svg class="ico"><use href="#i-features"/></svg><span class="word">Features</span></a><a href="/pricing/" data-tip="Pricing"><svg class="ico"><use href="#i-pricing"/></svg><span class="word">Pricing</span></a><a href="/help/" data-tip="Help"><svg class="ico"><use href="#i-help"/></svg><span class="word">Help</span></a><a href="/signin/" data-tip="Your plan" aria-current="page"><svg class="ico"><use href="#i-signin"/></svg><span class="word">Your plan</span></a></nav>
+<nav id="navigation" aria-label="Main navigation"><a href="/" data-tip="Home"><svg class="ico"><use href="#i-index"/></svg><span class="word">Home</span></a><a href="/features/" data-tip="Features"><svg class="ico"><use href="#i-features"/></svg><span class="word">Features</span></a><a href="/pricing/" data-tip="Pricing"><svg class="ico"><use href="#i-pricing"/></svg><span class="word">Pricing</span></a><a href="/help/" data-tip="Help"><svg class="ico"><use href="#i-help"/></svg><span class="word">Help</span></a><a href="/signin/" data-tip="Sign in" aria-current="page"><svg class="ico"><use href="#i-signin"/></svg><span class="word">Sign in</span></a></nav>
 <a class="buy" href="/pricing/"><span class="word">Get Journal ·&nbsp;</span>$20<span class="word">&nbsp;a month</span></a>
 </header>
 <script>
@@ -66,19 +67,34 @@
 </script>
 <main id="content" tabindex="-1" class="sign">
 <div class="sign-box">
+<h1>Sign in</h1>
+<div class="segmented" data-swap="#plan,#affiliates" role="group" aria-label="Who’s signing in"><button aria-pressed="true">Customers</button><button aria-pressed="false">Affiliates</button></div>
+<div id="plan">
 <div>
-<h1>Your plan</h1>
 <p>Stripe keeps your plan, card and receipts. Enter the email you paid with there, and they send you a link.</p>
 <a class="buy" href="https://billing.stripe.com/p/login/aFafZgfVj79r5Jq0zffw400" rel="noopener">Continue to Stripe <svg><use href="#arrow"/></svg></a>
 <p class="fine">Lost your key? Email <a href="mailto:support@gethevoid.com?subject=Lost%20my%20key">support@gethevoid.com</a> from the address you paid with.</p>
 <p class="fine new">New here? <a href="/pricing/">See the Journal</a>.</p>
 </div>
 </div>
+<div id="affiliates" data-api="https://void-bot.tjavon148.workers.dev" hidden>
+<form id="affiliate-form" novalidate>
+<label for="code">Affiliate code</label>
+<input id="code" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="40" aria-describedby="affiliate-error">
+<label for="password">Password</label>
+<input id="password" type="password" autocomplete="current-password" maxlength="60" aria-describedby="affiliate-error">
+<p id="affiliate-error" class="error" role="alert" hidden></p>
+<button class="buy">Sign in</button>
+</form>
+<p class="fine">Lost your password? Email <a href="mailto:support@gethevoid.com?subject=Affiliate%20password">support@gethevoid.com</a> and we’ll send a new one.</p>
+<p class="fine join"><b>Want to become an affiliate?</b> Earn 30% of what each new customer pays in their first 12 months. <a href="mailto:support@gethevoid.com?subject=I%20want%20to%20be%20an%20affiliate&body=Here%20is%20a%20link%20to%20my%20page%3A%20">Email us a link to your page</a>, or read the <a href="/affiliate-terms/">terms</a>.</p>
+</div>
+</div>
 </main>
 <footer class="site-footer pane"><div class="bubble foot-links">
 <a href="/" class="brand"><svg><use href="#v"/></svg>The Void</a>
 <nav aria-label="Product"><h2>Product</h2><a href="/features/">Features</a><a href="/pricing/">Pricing</a><a href="/whats-new/">What’s new</a></nav>
-<nav aria-label="Support"><h2>Support</h2><a href="/help/">Help</a><a href="/signin/">Your plan</a><a href="mailto:support@gethevoid.com">Email us</a></nav>
+<nav aria-label="Support"><h2>Support</h2><a href="/help/">Help</a><a href="/signin/">Sign in</a><a href="/signin/#affiliates">Affiliates</a><a href="mailto:support@gethevoid.com">Email us</a></nav>
 <nav aria-label="Legal"><h2>Legal</h2><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/refunds/">Refunds</a></nav>
 <div class="risk">
 <p>Futures trading involves risk. This tool can’t enforce your firm’s limits. All trades, accounts and prices shown on this site are made up and don’t show real results.</p>

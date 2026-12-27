@@ -4,6 +4,7 @@
 //   mcus:<customer> the uids of everything that customer has, with commas between · mwon:<charge> a dispute the bank decided for us
 // Needs MONTHLY_PRICE_ID, YEARLY_PRICE_ID (optional: without it only monthly is sold) and the secret STRIPE_API_KEY (a restricted key: WRITE subscriptions, so a refunded plan can be cancelled, and READ charges and invoices. Nothing else).
 import { signPass, passIsOurs } from './license.js';
+import { noteSale, saleFor } from './affiliate.js';
 
 const DAY = 86400, GRACE = 14 * DAY, STALE = 20 * 3600;
 const getJson = async (kv, k) => { const v = await kv.get(k); return v ? JSON.parse(v) : null; };
@@ -57,11 +58,14 @@ async function start(session, env, fetchFn, now) {
   if (!everyOf(sub, env)) return 'ignored: another product';
   const uid = await uidFor(subId), old = await getJson(kv, `monthly:${uid}`), customer = idOf(sub.customer);
   const email = (session.customer_details?.email || session.customer_email || '').toLowerCase();
-  await sync({ ts: now(), ...old, uid, sub: subId, customer, session: session.id, email }, env, fetchFn, now, { sub });
+  // Did an affiliate send them? Decided once, the first time this plan is seen, from what we knew about this email before it
+  const was = !old && email && await kv.get(`memail:${email}`), sale = old || !email ? null : await saleFor(session, email, { before: was && was !== uid ? await getJson(kv, `monthly:${was}`) : null, known: !!await kv.get(`email:${email}`), at: (sub.start_date || sub.created) * 1000 || now() }, env);
+  const rec = await sync({ ts: now(), ...old, ...sale, uid, sub: subId, customer, session: session.id, email }, env, fetchFn, now, { sub });
   await kv.put(`msub:${subId}`, uid);
   if (customer) await kv.put(`mcus:${customer}`, [...new Set([...(await kv.get(`mcus:${customer}`) || '').split(',').filter(Boolean), uid])].join(','));
   if (email) await kv.put(`memail:${email}`, uid);
-  await kv.put(`msession:${session.id}`, uid);      // last: the page after paying waits for this one
+  await kv.put(`msession:${session.id}`, uid);      // the page after paying waits for this one
+  if (rec.ref) await noteSale(rec, env);      // after everything the buyer needs. If it fails, Stripe sends this message again
   return old ? 'monthly already known' : 'monthly started';
 }
 

@@ -5,22 +5,16 @@
 //   crm:f:<who> name, email, where from, last talked · crm:n:<time-random>:<who> one note · crm:d:<mark>|<who> a "needs you" line that is done      <who> is an email, or a name
 import { find, gift, clean } from './owner.js';
 import { checkStripe, planName } from './monthly.js';
+import { partners, partnerDo } from './affiliate.js';
+import { all, b64u, hmac, many, same } from './shared.js';
 import { PAGE } from './admin-page.js';
 
-const enc = new TextEncoder(), DAY = 86400e3, WEEK = 7 * 86400;
-const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const DAY = 86400e3, WEEK = 7 * 86400;
 
 // ---- Signing in ----
-/** Compares fingerprints, so neither the length nor the first wrong letter shows in the timing. */
-async function same(a, b) {
-  const print = async (s) => new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(s))), [x, y] = await Promise.all([print(a), print(b)]);
-  let d = 0; for (let i = 0; i < 32; i++) d |= x[i] ^ y[i];
-  return d === 0;
-}
 /** A cookie only we can make. Changing the password ends every one of them. The signing key is in it so that a stolen cookie is no help in guessing the password. */
 async function stamp(env, kind, until) {
-  const key = await crypto.subtle.importKey('raw', enc.encode(`void-admin|${env.SIGNING_KEY}|${env.OWNER_PASSWORD}`), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  return `${until}.${b64u(await crypto.subtle.sign('HMAC', key, enc.encode(`${kind}:${until}`)))}`;
+  return `${until}.${await hmac(`void-admin|${env.SIGNING_KEY}|${env.OWNER_PASSWORD}`, `${kind}:${until}`)}`;
 }
 async function holds(request, env, kind, now) {
   const got = new RegExp(`(?:^|; )__Host-${kind}=((\\d{10})\\.[A-Za-z0-9_-]{43})(?:;|$)`).exec(request.headers.get('cookie') || '');
@@ -41,15 +35,6 @@ async function signIn(request, env, password, say, now) {
 }
 
 // ---- People ----
-async function many(kv, names) {      // up to 100 at a time, which Cloudflare counts as one question
-  const out = new Map(); for (let i = 0; i < names.length; i += 100) for (const [k, v] of await kv.get(names.slice(i, i + 100))) if (v) out.set(k, v);
-  return out;
-}
-async function all(kv, prefix) {
-  const names = []; let cursor;
-  do { const r = await kv.list({ prefix, cursor }); names.push(...r.keys.map((k) => k.name)); cursor = r.list_complete ? undefined : r.cursor; } while (cursor);
-  return [...await many(kv, names)].map(([k, v]) => [k.slice(prefix.length), v]);
-}
 const RANK = ['late', 'ending', 'active', 'ended', 'returned'];
 
 /** Everyone, with what they have, your notes, who needs a word, and the money. No keys and no checkout numbers leave here. */
@@ -59,7 +44,7 @@ export async function people(env, now = () => Date.now()) {
   const add = (id, item) => { if (!by.has(id)) by.set(id, { id, name: '', email: id.includes('@') ? id : '', from: '', talked: '', notes: [], has: [] }); if (item) by.get(id).has.push(item); return by.get(id); };
   for (const [uid, r] of plans) {
     const back = r.state === 'ended' && Number(cuts.get(`mcut:${uid}`)) === r.paid;      // ended because the money went back
-    add(r.email || `plan ${uid.slice(-6)}`, { what: planName(r), state: back ? 'returned' : r.state, since: r.ts, paid: r.paid * 1000, stops: r.stops * 1000, stripe: r.customer ? `customers/${r.customer}` : null });
+    add(r.email || `plan ${uid.slice(-6)}`, { what: planName(r), state: back ? 'returned' : r.state, since: r.ts, paid: r.paid * 1000, stops: r.stops * 1000, stripe: r.customer ? `customers/${r.customer}` : null, ...(r.ref ? { ref: r.ref } : {}) });
   }
   for (const [code, r] of once) add(r.email || `purchase ${code.slice(-4).toLowerCase()}`, { what: 'Paid once', state: r.status === 'revoked' ? 'returned' : 'active', since: r.ts, stripe: r.pi ? `payments/${r.pi}` : null });
   for (const [who, r] of gifts) add(who, { what: 'Free key', state: 'active', since: r.ts });
@@ -106,7 +91,7 @@ export async function save(b, env, now = () => Date.now()) {
 // ---- Website visits ----
 const FROM = [[/(^|\.)tiktok\.com$/, 'TikTok'], [/(^|\.)(youtube\.com|youtu\.be)$/, 'YouTube'], [/(^|\.)google\.[a-z.]+$/, 'Google'], [/(^|\.)reddit\.com$/, 'Reddit'], [/(^|\.)(t\.co|x\.com|twitter\.com)$/, 'X'], [/(^|\.)instagram\.com$/, 'Instagram'], [/(^|\.)facebook\.com$/, 'Facebook'], [/(^|\.)(discord\.com|discordapp\.com)$/, 'Discord'], [/(^|\.)bing\.com$/, 'Bing'], [/(^|\.)stripe\.com$/, 'Back from paying']];
 const source = (host) => (host ? FROM.find(([re]) => re.test(host))?.[1] || host.replace(/^www\./, '') : 'Direct or unknown');
-const pageName = (path) => { const p = path.replace(/^\/|\/$/g, ''); return p ? p[0].toUpperCase() + p.slice(1).replaceAll('-', ' ') : 'Home'; };
+const pageName = (path) => { const p = path.replace(/^\/|\/$/g, ''); if (p.startsWith('go/')) return `Affiliate link: ${p.slice(3)}`; return p ? p[0].toUpperCase() + p.slice(1).replaceAll('-', ' ') : 'Home'; };
 const tally = (rows, name, n) => { const m = new Map(); for (const r of rows) if (n(r) > 0) m.set(name(r), (m.get(name(r)) || 0) + n(r)); return [...m].sort((a, b) => b[1] - a[1]).slice(0, 8); };
 
 /** Asks Cloudflare for the last 7 or 30 days, without bots. Its days begin at midnight UTC. */
@@ -124,7 +109,9 @@ export async function visits(days, env, fetchFn = fetch, now = () => Date.now())
 
 // ---- The door ----
 const DO = {
-  '/admin/data': (b, env) => people(env),
+  '/admin/data': async (b, env) => { const [d, a] = await Promise.all([people(env), partners(env, { ask: false })]); return { ...d, partners: a.partners }; },
+  '/admin/partners': (b, env) => partners(env, { from: b.from }),
+  '/admin/partner': (b, env) => partnerDo(b, env),
   '/admin/visits': (b, env) => visits(b.days === 7 ? 7 : 30, env),
   '/admin/save': (b, env) => save(b, env),
   '/admin/key': async (b, env) => ({ found: await find(b.id, env) }),

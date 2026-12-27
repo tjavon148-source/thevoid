@@ -453,6 +453,14 @@ input:is([type=search],[type=email]):focus{border-color:var(--gold);outline:none
 .or{display:flex;align-items:center;gap:16px;color:#a4aaad;margin:20px 0;font-size:15px}.or:before,.or:after{content:"";height:1px;flex:1;background:var(--line)}
 .google{width:20px;height:20px;stroke:none}#to{color:var(--ink);font-weight:500;overflow-wrap:anywhere}
 .text{color:var(--cta);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ffffff55}.text:hover{color:#fff}
+.page-signin .sign{align-items:start;padding-top:clamp(120px,18vh,190px)}.sign .segmented{margin:24px 0 28px}.sign .segmented button{flex:1;min-height:42px;font-size:16px}.sign h1+p,.sign #plan p:first-child{margin-top:0}.sign #plan>div>p:first-child{margin-bottom:28px;font-size:18px}
+.sign input+label{margin-top:18px}.sign .fine a{color:var(--ink);text-decoration:underline;text-underline-offset:4px}.sign .join{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}.join b{color:var(--ink);font-weight:500}
+
+/* Affiliates */
+#affiliate .account-head .watch{margin-top:20px}#affiliate .own>label{font-weight:500}#affiliate .key-row{grid-template-columns:minmax(0,1fr) auto}#affiliate .key-row input{background:var(--band);height:54px;font-size:18px}#affiliate .key-row .watch{min-width:104px}
+.tally{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin:32px 0 0;padding-top:28px;border-top:1px solid var(--line)}.tally div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.tally dt{color:var(--mut);font-size:15px;line-height:1.35}.tally dd{margin:0;color:var(--ink);font-size:32px;font-weight:600;letter-spacing:-.04em}.tally [hidden]{display:none}#minus{margin-top:22px}
+#affiliate .receipt b,.say b{color:var(--ink)}#affiliate .receipt{grid-template-columns:130px 80px minmax(0,1fr) auto;gap:16px;padding:11px 0;border-top:1px solid var(--line)}#affiliate .receipt:first-child{border:0;padding-top:2px}.say{margin:12px 0 18px}.say b{font-weight:500}#affiliate .mini{margin-bottom:14px}#affiliate .leave{justify-content:space-between}
+@media(max-width:800px){#affiliate .key-row{grid-template-columns:1fr}#affiliate .receipt{grid-template-columns:minmax(0,1fr) auto;gap:2px 16px}#affiliate .receipt time{order:1}#affiliate .receipt b{order:2}#affiliate .receipt span{order:3}#affiliate .receipt span+span{text-align:right}.tally{grid-template-columns:1fr 1fr}.tally dd{font-size:28px}}
 
 /* Account */
 .account{padding:136px 0 120px;max-width:940px}.account h1{font-size:clamp(38px,4vw,58px)}.account-head p{margin-top:10px;font-size:18px}

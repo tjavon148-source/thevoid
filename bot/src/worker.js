@@ -6,6 +6,7 @@ import { signKey, KINDS } from './license.js';
 import { handleStripeEvent, verifyStripeSignature, codeForSession, claimCode, lookupByEmail } from './purchase.js';
 import { renewPass } from './monthly.js';
 import { adminPage } from './admin.js';
+import { affiliateApi } from './affiliate.js';
 import { GW, handleGiveawayButton, handleGiveawayCommand, runDue } from './giveaway.js';
 export const IDS = { agree: 'void:agree', payLink: 'void:paylink', key: 'void:key' };
 
@@ -127,6 +128,7 @@ export default {
       catch (e) { console.error('pass error', e.message); return new Response('{"error":"try later"}', { status: 503, headers }); }
     }
     if (url.pathname === '/owner' || url.pathname === '/admin' || url.pathname.startsWith('/admin/')) return adminPage(request, env, url.pathname);
+    if (url.pathname.startsWith('/affiliate/')) return affiliateApi(request, env, url.pathname);
     if (url.pathname === '/stripe' && request.method === 'POST') {
       const body = await request.text();
       if (!(await verifyStripeSignature(request.headers.get('stripe-signature'), body, env.STRIPE_WEBHOOK_SECRET))) return new Response('Bad signature', { status: 400 });

@@ -2,11 +2,11 @@
 import { createServer } from 'node:http'; import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'; import { extname, join } from 'node:path'; import { launch, sleep } from './chrome.mjs';
 const root = join(import.meta.dirname, '..', 'site'), shots = process.argv[2], c = JSON.parse(readFileSync(join(root, '..', 'site.config.json')));
 const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webp': 'image/webp', '.mp4': 'video/mp4', '.png': 'image/png' };
-const moved = Object.fromEntries(readFileSync(join(root, '_redirects'), 'utf8').trim().split('\n').map((l) => l.split(' ')).map(([a, b, n]) => [a, [b, +n]])), missing = new Set();
-const srv = createServer((q, a) => { const f = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (moved[f]) { a.writeHead(moved[f][1], { location: moved[f][0] }); return a.end(); } let p = join(root, f.endsWith('/') ? f + 'index.html' : f), n = 200; if (!existsSync(p) || statSync(p).isDirectory()) { missing.add(f); p = join(root, '404.html'); n = 404; } a.writeHead(n, { 'content-type': TYPE[extname(p)] || 'application/octet-stream' }); a.end(readFileSync(p)); }).listen(0, '127.0.0.1');
+const moved = Object.fromEntries(readFileSync(join(root, '_redirects'), 'utf8').trim().split('\n').map((l) => l.split(' ')).filter(([a]) => a !== '/go/*').map(([a, b, n]) => [a, [b, +n]])), missing = new Set();
+const srv = createServer((q, a) => { const f = decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(/^\/go\/.*/, '/'); if (moved[f]) { a.writeHead(moved[f][1], { location: moved[f][0] }); return a.end(); } let p = join(root, f.endsWith('/') ? f + 'index.html' : f), n = 200; if (!existsSync(p) || statSync(p).isDirectory()) { missing.add(f); p = join(root, '404.html'); n = 404; } a.writeHead(n, { 'content-type': TYPE[extname(p)] || 'application/octet-stream' }); a.end(readFileSync(p)); }).listen(0, '127.0.0.1');
 await new Promise((r) => srv.once('listening', r)); const at = `http://127.0.0.1:${srv.address().port}`; setTimeout(() => { console.log('took too long', bad); process.exit(1); }, 80000).unref();
 let good = 0; const bad = [], ok = (n, y, why = '') => { if (y) good++; else bad.push(`${n} ${why}`); };
-const PAGES = ['/', '/features/', '/pricing/', '/help/', '/whats-new/', '/signin/', '/manage/', '/thanks/', '/terms/', '/privacy/', '/refunds/', '/nowhere/'], chromes = [];
+const PAGES = ['/', '/features/', '/pricing/', '/help/', '/whats-new/', '/signin/', '/manage/', '/thanks/', '/terms/', '/privacy/', '/refunds/', '/affiliate-terms/', '/go/someone', '/nowhere/'], chromes = [];
 
 // 1. the files: links, anchors, leftovers, and nothing of the product's code or anyone's key
 const files = []; (function walk(d) { for (const e of readdirSync(d, { withFileTypes: true })) e.isDirectory() ? walk(join(d, e.name)) : files.push(join(d, e.name)); })(root);
@@ -28,6 +28,7 @@ async function size(w, h) {
     await visit(path); const got = await p.run(async () => { for (const i of document.images) i.loading = 'eager'; for (let y = 0; y < document.body.scrollHeight; y += innerHeight) { scrollTo(0, y); await wait(15); } await wait(60); scrollTo(0, 0); return { wide: document.documentElement.scrollWidth - innerWidth, h1: document.querySelectorAll('h1').length, pics: [...document.images].filter((i) => i.complete && !i.naturalWidth).length, nav: q('[aria-current=page]')?.textContent.trim() || '', font: document.fonts.check('16px Instrument') }; });
     ok(`${n} ${path}`, got.wide <= 0 && got.h1 === 1 && !got.pics && got.font, JSON.stringify(got)); if (shots) { await sleep(700); await p.shot(join(shots, `site-${n}-${path.replaceAll('/', '') || 'home'}.png`)); }
   }
+  await p.run(() => localStorage.removeItem('void-ref'));      // left by /go/someone above
   // 3. Home and its sample
   await visit('/'); await p.until(() => theDemo().sample && true, 'the sample'); await sleep(200); const pill = () => p.run(() => q('.pill small').textContent);
   ok(`${n} sample label`, /ROOM \$710/i.test(await pill()), await pill()); await p.run(() => document.querySelectorAll('.barset button')[2].click()); await sleep(150); ok(`${n} picking an account`, /4,365/.test(await pill()), await pill());

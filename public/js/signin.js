@@ -7,7 +7,7 @@
     e.preventDefault()
     const v=email.value.trim()
     if(!v||!/^\S+@\S+\.\S+$/.test(v)){say(v?'That email looks incomplete. It should look like name@example.com.':'Enter the email you paid with.');email.focus();return}
-    $('#to').textContent=v;$('#ask').hidden=true;$('#sent').hidden=false;$('#sent h1').focus()
+    $('#to').textContent=v;$('#ask').hidden=true;$('#sent').hidden=false;$('#sent h2').focus()
   }
   $('#again').onclick=()=>{$('#sent').hidden=true;$('#ask').hidden=false;email.focus();email.select()}
 })()

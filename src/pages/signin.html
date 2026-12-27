@@ -1,8 +1,10 @@
-<!-- {"title":"Sign in — The Void","desc":"Sign in to find your key, plan and receipts.","js":["signin.js"],"path":"/signin/","noindex":true} -->
+<!-- {"title":"Sign in — The Void","desc":"Your plan and receipts, or your affiliate page.","js":["signin.js","affiliates.js"],"path":"/signin/","noindex":true} -->
 <main id="content" tabindex="-1" class="sign">
 <div class="sign-box">
-{{#signin}}<div id="ask">
 <h1>Sign in</h1>
+<div class="segmented" data-swap="#plan,#affiliates" role="group" aria-label="Who’s signing in"><button aria-pressed="true">Customers</button><button aria-pressed="false">Affiliates</button></div>
+<div id="plan">
+{{#signin}}<div id="ask">
 <p>Find your key, plan and receipts.</p>
 <form novalidate>
 <label for="email">Email</label>
@@ -14,15 +16,27 @@
 <p class="fine new">New here? Your account is made when you <a href="/pricing/">buy the Journal</a>.</p>
 </div>
 <div id="sent" hidden>
-<h1 tabindex="-1">Check your email</h1>
+<h2 tabindex="-1">Check your email</h2>
 <p>If <b id="to"></b> has an account, a sign-in link is on its way. It works once, for 15 minutes.</p>
 <p class="fine new">Nothing there? Check spam, or <button class="text" id="again">use a different email</button>.</p>
 </div>{{/signin}}{{^signin}}<div>
-<h1>Your plan</h1>
 <p>Stripe keeps your plan, card and receipts. Enter the email you paid with there, and they send you a link.</p>
 {{portal}}
 <p class="fine">Lost your key? Email <a href="mailto:support@gethevoid.com?subject=Lost%20my%20key">support@gethevoid.com</a> from the address you paid with.</p>
 <p class="fine new">New here? <a href="/pricing/">See the Journal</a>.</p>
 </div>{{/signin}}
+</div>
+<div id="affiliates" data-api="{{api}}" hidden>
+<form id="affiliate-form" novalidate>
+<label for="code">Affiliate code</label>
+<input id="code" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="40" aria-describedby="affiliate-error">
+<label for="password">Password</label>
+<input id="password" type="password" autocomplete="current-password" maxlength="60" aria-describedby="affiliate-error">
+<p id="affiliate-error" class="error" role="alert" hidden></p>
+<button class="buy">Sign in</button>
+</form>
+<p class="fine">Lost your password? Email <a href="mailto:support@gethevoid.com?subject=Affiliate%20password">support@gethevoid.com</a> and we’ll send a new one.</p>
+<p class="fine join"><b>Want to become an affiliate?</b> Earn 30% of what each new customer pays in their first 12 months. <a href="mailto:support@gethevoid.com?subject=I%20want%20to%20be%20an%20affiliate&body=Here%20is%20a%20link%20to%20my%20page%3A%20">Email us a link to your page</a>, or read the <a href="/affiliate-terms/">terms</a>.</p>
+</div>
 </div>
 </main>

@@ -12,3 +12,4 @@
 /account/ /signin/ 302
 /admin https://void-bot.tjavon148.workers.dev/admin 302
 /admin/ https://void-bot.tjavon148.workers.dev/admin 302
+/go/* / 200

@@ -32,6 +32,17 @@ const film=(v,base)=>{const parts=/^Apple/.test(navigator.vendor)&&v.canPlayType
   addEventListener('scroll',size,{passive:true});addEventListener('resize',size);size()
 })()
 
+// Someone came through an affiliate's link (/go/name, or ?ref=name): this browser remembers the name for 30 days, and the buy button passes it on to Stripe. The last link wins.
+;(()=>{
+  const KEY='void-ref',real=c=>/^[a-z0-9][a-z0-9-]{1,18}[a-z0-9]$/.test(c)?c:'',buy=$('#purchase')
+  const here=real((/^\/go\/([^/]+)/.exec(location.pathname)?.[1]||new URLSearchParams(location.search).get('ref')||'').toLowerCase())
+  if(here)try{localStorage.setItem(KEY,JSON.stringify({ref:here,at:Date.now()}))}catch{}
+  if(!buy?.href)return
+  const kept=()=>{try{const k=JSON.parse(localStorage.getItem(KEY));return k&&Date.now()-k.at<30*864e5?real(String(k.ref)):''}catch{return here}}
+  const dress=()=>{const ref=kept(),add=url=>{const u=new URL(url);if(u.host==='buy.stripe.com'){u.searchParams.delete('client_reference_id');if(ref)u.searchParams.set('client_reference_id',ref)}return u.href};buy.dataset.month=add(buy.dataset.month);buy.dataset.year=add(buy.dataset.year);buy.href=add(buy.href)}
+  dress();for(const e of ['pointerdown','click'])buy.addEventListener(e,dress)      // looked up again on the press: another tab may have opened another link since
+})()
+
 // Monthly or yearly: the price, the button and the renewal line always change together
 document.querySelectorAll('.billing').forEach(group=>{
   const soon=$('.renews').textContent.startsWith('Not on sale yet'),start=n=>soon?'Not on sale yet. When it opens: '+n+' to start, then ':n+' today, then '
@@ -94,7 +105,7 @@ document.querySelectorAll('video[data-clip]').forEach(v=>{
 // Changing pages. The old page slides away first; the next page reads void-from and slides in.
 ;(()=>{
   const root=document.documentElement,order=['/','/features/','/pricing/','/whats-new/','/help/','/signin/','/account/']
-  const nameOf=path=>path.replace(/index\.html$/,''),here=nameOf(location.pathname)
+  const nameOf=path=>path.replace(/index\.html$|^\/go\/.*/,m=>m[0]==='/'?'/':''),here=nameOf(location.pathname)
   const settle=()=>root.classList.remove('turning')
   setTimeout(settle,700)
   document.addEventListener('click',e=>{
