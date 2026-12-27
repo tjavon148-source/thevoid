@@ -33,7 +33,7 @@
 }
 /* Short laptops: less heading, more film. */
 @media(min-width:801px) and (min-height:621px) and (max-height:740px){
-  #tour{--film-width:min(92vw,calc((100svh - 232px)*1.778))}
+  #tour{--film-width:min(92vw,calc((100svh - 262px)*1.778))}
   .theater{padding:92px 0 10px}
   .tour-copy{margin-bottom:12px}.tour-copy h2{font-size:30px}.tour-copy p{margin-top:4px;font-size:15px}
 }

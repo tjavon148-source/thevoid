@@ -56,7 +56,7 @@
 @keyframes grow-across{from{transform:scaleX(.12)}}
 @keyframes trade-line{from{stroke-dashoffset:300}}
 
-#tour{height:240svh;position:relative;scroll-margin-top:-90px;--film-width:min(90vw,calc((100svh - 304px)*1.778),1500px)}
+#tour{height:240svh;position:relative;scroll-margin-top:-90px;--film-width:min(90vw,calc((100svh - 334px)*1.778),1500px)}
 .theater{height:100svh;position:sticky;top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:96px 0 16px}
 .tour-copy{text-align:center;width:min(95%,1400px);padding:0 8px;margin-bottom:20px}
 .tour-copy h2{font-size:clamp(38px,min(4.6vw,6.7svh),80px);letter-spacing:-.05em}
@@ -83,7 +83,7 @@
 .movies .unavailable{background-position:center;background-size:contain}
 .movies.recover:after{content:"Video unavailable · Click to retry";position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:var(--bg);padding:8px 14px;border-radius:10px;color:#fff;width:max-content;max-width:90%;font-size:14px;z-index:2}
 @media(max-width:1050px),(max-height:740px){
-  #tour{--film-width:min(92vw,max(480px,calc((100svh - 270px)*1.778)))}
+  #tour{--film-width:min(92vw,max(480px,calc((100svh - 300px)*1.778)))}
   .tour-copy h2{font-size:clamp(34px,4.4vw,48px)}
   .tour-copy p{font-size:16px;margin-top:8px}
   .tour-copy{margin-bottom:16px}
@@ -93,7 +93,7 @@
   .chapters button{font-size:14px}
 }
 @media(max-width:800px){
-  #tour{--film-width:min(93vw,max(266px,calc((100svh - 306px)*.8)),570px)}
+  #tour{--film-width:min(93vw,max(266px,calc((100svh - 336px)*.8)),570px)}
   .movies{aspect-ratio:4/5;border-radius:16px}
   .theater{padding:80px 0 12px}
   .tour-copy{min-height:108px;width:96%;display:flex;flex-direction:column;justify-content:center;margin-bottom:12px}
