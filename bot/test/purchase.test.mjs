@@ -100,7 +100,7 @@ test('older purchase without an id gets one the first time, then keeps it', asyn
   const { code } = await codeForSession('cs_test_abcdefghij1', env), k = `purchase:${code}`, rec = JSON.parse(env.AGREEMENTS.m.get(k));
   delete rec.uid; env.AGREEMENTS.m.set(k, JSON.stringify(rec));
   const a = await codeForSession('cs_test_abcdefghij1', env), b = await codeForSession('cs_test_abcdefghij1', env);
-  assert.equal(a.key, b.key); assert.ok(JSON.parse(env.AGREEMENTS.m.get(k)).uid);
+  assert.equal(a.key, b.key); assert.ok(env.AGREEMENTS.m.get(`puid:${code}`)); assert.equal(env.AGREEMENTS.m.get(k), JSON.stringify(rec));
 });
 test('only the $15 product makes a permanent key', async () => {
   const sell = async (more, extra = {}) => { const e = { ...mkEnv(), ...extra }, p = paid(); Object.assign(p.data.object, more); return handleStripeEvent(p, e); };

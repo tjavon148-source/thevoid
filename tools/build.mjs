@@ -51,7 +51,7 @@ map.sort(); writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encodin
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${c.url}/sitemap.xml\n`);
 // addresses of the old site that people, search engines or the Journal may still open
 const MOVED = { '/journal': '/features/', '/demo': '/', '/changelog': '/whats-new/', '/setup': '/help/', '/terminal': '/', ...(c.signin ? {} : { '/account': '/signin/' }) };
-writeFileSync(join(out, '_redirects'), Object.entries(MOVED).flatMap(([a, b]) => [`${a} ${b} 301`, `${a}/ ${b} 301`]).join('\n').replace(/(\/account\/? \/signin\/) 301/g, '$1 302') + '\n');
+writeFileSync(join(out, '_redirects'), Object.entries(MOVED).flatMap(([a, b]) => [`${a} ${b} 301`, `${a}/ ${b} 301`]).join('\n').replace(/(\/account\/? \/signin\/) 301/g, '$1 302') + '\n/admin https://void-bot.tjavon148.workers.dev/admin 302\n/admin/ https://void-bot.tjavon148.workers.dev/admin 302\n');
 writeFileSync(join(out, '_headers'), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Content-Security-Policy: frame-ancestors 'self'\n/thanks/*\n  ! Referrer-Policy\n  Referrer-Policy: no-referrer\n  Cache-Control: no-store\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n`);
 const big = []; let total = 0; (function walk(d) { for (const e of readdirSync(d, { withFileTypes: true })) { const p = join(d, e.name); if (e.isDirectory()) walk(p); else { const n = statSync(p).size; total += n; if (n > 25 * 1024 * 1024) big.push(e.name); } } })(out);
 if (big.length) throw Error(`Too big for Cloudflare: ${big.join(', ')}`);

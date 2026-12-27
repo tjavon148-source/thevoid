@@ -4,6 +4,7 @@
   "compatibility_date": "2026-11-01",
   "triggers": { "crons": ["*/5 * * * *"] },
   "kv_namespaces": [{ "binding": "AGREEMENTS" }],
+  "ratelimits": [{ "name": "TRIES", "namespace_id": "7301", "simple": { "limit": 5, "period": 60 } }],
   "vars": {
     "GUILD_ID": "1574635715302531183",
     "ADMIN_USER_ID": "1188284532907061371",
@@ -17,6 +18,8 @@
     "PRICE_LABEL": "$15",
     "ONE_TIME_CENTS": "1500",
     "MONTHLY_PRICE_ID": "price_1Ur4u6CQeuLP0yU12a7Bq89q",
+    "MONTHLY_CENTS": "2000",
+    "YEARLY_CENTS": "19200",
     "YEARLY_PRICE_ID": "price_1Ur4ulCQeuLP0yU1AKnqYaIQ",
     "AGREEMENT_VERSION": "2026-11-23"
   }

@@ -88,8 +88,9 @@ export async function codeForSession(sessionId, env) {
   let key = null;
   if (env.SIGNING_KEY) {
     try {
-      let uid = rec.uid;
-      if (!uid) { uid = newUid(); await putJson(env.AGREEMENTS, `purchase:${code}`, { ...rec, uid }); }
+      // The oldest purchases have no number yet. It is kept on its own, because writing the purchase back could undo a refund that arrives at the same moment.
+      let uid = rec.uid || await env.AGREEMENTS.get(`puid:${code}`);
+      if (!uid) { uid = newUid(); await env.AGREEMENTS.put(`puid:${code}`, uid); }
       key = await signKey(env.SIGNING_KEY, uid, 'buyer');
     } catch (e) { console.error('could not sign key', e.message); }
   }

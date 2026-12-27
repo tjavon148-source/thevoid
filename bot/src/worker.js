@@ -5,7 +5,7 @@ const FLAG_EPHEMERAL = 64;
 import { signKey, KINDS } from './license.js';
 import { handleStripeEvent, verifyStripeSignature, codeForSession, claimCode, lookupByEmail } from './purchase.js';
 import { renewPass } from './monthly.js';
-import { ownerPage } from './owner.js';
+import { adminPage } from './admin.js';
 import { GW, handleGiveawayButton, handleGiveawayCommand, runDue } from './giveaway.js';
 export const IDS = { agree: 'void:agree', payLink: 'void:paylink', key: 'void:key' };
 
@@ -126,7 +126,7 @@ export default {
       try { const r = await renewPass(await request.text(), env); return new Response(JSON.stringify(r.body), { status: r.status, headers }); }
       catch (e) { console.error('pass error', e.message); return new Response('{"error":"try later"}', { status: 503, headers }); }
     }
-    if (url.pathname === '/owner' || url.pathname.startsWith('/owner/')) return ownerPage(request, env, url.pathname);
+    if (url.pathname === '/owner' || url.pathname === '/admin' || url.pathname.startsWith('/admin/')) return adminPage(request, env, url.pathname);
     if (url.pathname === '/stripe' && request.method === 'POST') {
       const body = await request.text();
       if (!(await verifyStripeSignature(request.headers.get('stripe-signature'), body, env.STRIPE_WEBHOOK_SECRET))) return new Response('Bad signature', { status: 400 });

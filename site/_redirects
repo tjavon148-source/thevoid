@@ -10,3 +10,5 @@
 /terminal/ / 301
 /account /signin/ 302
 /account/ /signin/ 302
+/admin https://void-bot.tjavon148.workers.dev/admin 302
+/admin/ https://void-bot.tjavon148.workers.dev/admin 302
