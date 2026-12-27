@@ -52,12 +52,13 @@ async function freshen(sales, age, from, env, fetchFn, now) {
   }));
   return { next: failed || i >= list.length ? null : i, failed };
 }
-/** How often each link was opened in the last 30 days, from Cloudflare's own count. Our storage could not take a write per click. */
+/** How often each link was opened in the last 7 days, today included, from Cloudflare's own count. Our storage could not take a write per click.
+ *  Not longer: Cloudflare keeps every opening for 7 days, then about 1 in 10, and a link with a few openings would show 0. */
 async function clicks(codes, env, fetchFn, now) {
   if (!codes.length || !env.CF_ANALYTICS_TOKEN || !env.CF_ACCOUNT_ID) return null;
   try {
     const query = 'query ($account: string!, $host: string!, $paths: [string!], $from: Time!, $to: Time!) { viewer { accounts(filter: {accountTag: $account}) { links: rumPageloadEventsAdaptiveGroups(limit: 1000, filter: {datetime_geq: $from, datetime_leq: $to, requestHost: $host, requestPath_in: $paths, bot: 0}) { count dimensions { requestPath } } } } }';
-    const res = await fetchFn('https://api.cloudflare.com/client/v4/graphql', { method: 'POST', signal: AbortSignal.timeout(8000), headers: { authorization: `Bearer ${env.CF_ANALYTICS_TOKEN}`, 'content-type': 'application/json' }, body: JSON.stringify({ query, variables: { account: env.CF_ACCOUNT_ID, host: new URL(site(env)).hostname, paths: codes.flatMap((c) => [`/go/${c}`, `/go/${c}/`]), from: new Date(now() - 30 * DAY).toISOString(), to: new Date(now()).toISOString() } }) });
+    const res = await fetchFn('https://api.cloudflare.com/client/v4/graphql', { method: 'POST', signal: AbortSignal.timeout(8000), headers: { authorization: `Bearer ${env.CF_ANALYTICS_TOKEN}`, 'content-type': 'application/json' }, body: JSON.stringify({ query, variables: { account: env.CF_ACCOUNT_ID, host: new URL(site(env)).hostname, paths: codes.flatMap((c) => [`/go/${c}`, `/go/${c}/`]), from: new Date(Math.floor(now() / DAY) * DAY - 6 * DAY).toISOString(), to: new Date(now()).toISOString() } }) });
     const body = await res.json(), rows = body.data?.viewer?.accounts?.[0]?.links; if (!rows || body.errors?.length) throw new Error(body.errors?.[0]?.message || res.status);
     const out = Object.fromEntries(codes.map((c) => [c, 0])); for (const r of rows) out[r.dimensions.requestPath.split('/')[2]] += r.count; return out;
   } catch (e) { console.error('affiliate clicks', e.message); return null; }

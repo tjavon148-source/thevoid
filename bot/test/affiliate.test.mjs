@@ -12,8 +12,9 @@ async function world() {
   const w = { t: T0, subs: {}, invoices: [], charges: [], asked: 0 }; let n = 0;
   w.env = { ONE_TIME_CENTS: '1500', MONTHLY_PRICE_ID: 'price_month', YEARLY_PRICE_ID: 'price_year', MONTHLY_CENTS: '2000', YEARLY_CENTS: '19200', STRIPE_API_KEY: 'test-only', SIGNING_KEY: Buffer.alloc(32, 7).toString('base64'), AGREEMENTS: store(), TRIES: { limit: async () => ({ success: true }) } };
   w.now = () => w.t * 1000; w.m = w.env.AGREEMENTS.m;
-  w.fetch = async (url) => {
+  w.fetch = async (url, init) => {
     const u = new URL(url), list = (data) => ({ ok: true, json: async () => structuredClone({ data }) });
+    if (u.hostname === 'api.cloudflare.com') w.cfAsked = JSON.parse(init.body).variables;
     if (u.hostname === 'api.cloudflare.com') return { status: 200, json: async () => w.cf };
     w.asked++; if (w.down) return { ok: false, status: 500 };
     if (u.pathname.endsWith('/invoice_payments')) { const pi = u.searchParams.get('payment[payment_intent]'); return list(w.invoices.filter((i) => i.pi === pi).map((invoice) => ({ invoice }))); }
@@ -118,6 +119,6 @@ test('payouts: whole cents only, and a mistake can be removed', async () => {
   assert.ok((await partnerDo({ do: 'unpaid', code: 'mike', id: '1:monthly' }, w.env, w.now)).error); assert.ok((await partnerDo({ do: 'paid', code: 'nobody', cents: 5 }, w.env, w.now)).error);
 });
 test('link clicks come from Cloudflare; without it they are simply unknown', async () => {
-  const w = await world(); assert.equal((await w.see()).clicks, null); Object.assign(w.env, { CF_ANALYTICS_TOKEN: 't', CF_ACCOUNT_ID: 'a' }); w.cf = { data: { viewer: { accounts: [{ links: [{ count: 40, dimensions: { requestPath: '/go/mike' } }, { count: 2, dimensions: { requestPath: '/go/mike/' } }] }] } } }; assert.equal((await w.see()).clicks, 42); w.cf = { errors: [{ message: 'no' }] }; assert.equal((await w.see()).clicks, null);
+  const w = await world(); assert.equal((await w.see()).clicks, null); Object.assign(w.env, { CF_ANALYTICS_TOKEN: 't', CF_ACCOUNT_ID: 'a' }); w.cf = { data: { viewer: { accounts: [{ links: [{ count: 40, dimensions: { requestPath: '/go/mike' } }, { count: 2, dimensions: { requestPath: '/go/mike/' } }] }] } } }; assert.equal((await w.see()).clicks, 42); const span = w.now() - Date.parse(w.cfAsked.from); assert.ok(span >= 6 * DAY * 1000 && span < 7 * DAY * 1000 && w.cfAsked.from.endsWith('T00:00:00.000Z'), 'only the 7 days Cloudflare counts exactly'); w.cf = { errors: [{ message: 'no' }] }; assert.equal((await w.see()).clicks, null);
 });
 test('the owner sees who sent a buyer', async () => { const w = await world(); await w.buy('ann@b.c', 'mike'); assert.equal((await people(w.env, w.now)).people[0].has[0].ref, 'mike'); assert.equal((await w.see()).lines[0].who, 'ann@b.c'); });
