@@ -85,7 +85,7 @@ dt{font-weight:600;letter-spacing:-.01em}dd{margin:4px 0 0;color:#aeb3b7}
 #you-pay h3{font-size:18px;margin:4px 0}#you-pay li p{font-size:15px;line-height:1.4;margin:0}
 .deal-notes{margin-top:clamp(14px,2.6svh,26px)}
 #get .deal-notes p{font-size:15px;line-height:1.45;margin:0 0 8px;color:#b9bdc1;max-width:27em}.deal-notes a{color:var(--ink);text-underline-offset:4px;text-decoration:underline}
-@media(min-width:801px) and (max-width:1050px){.page-pricing #get.deal{width:88%}}
+@media(min-width:801px) and (max-width:1050px){.page-pricing #get.deal{width:88%;grid-template-columns:minmax(292px,.54fr) minmax(0,1fr)}}
 @media(min-width:801px){.deal-info .segmented{display:none}.deal-info [hidden]{display:block!important}}
 @media(max-width:800px){
   .page-pricing #get.deal{width:88%;display:block;padding:100px 0 40px;max-width:540px}
