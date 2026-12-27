@@ -5,9 +5,9 @@ import worker, { handleInteraction } from '../src/worker.js';
 import { makeCode, normCode, verifyStripeSignature, handleStripeEvent, codeForSession, claimCode, lookupByEmail } from '../src/purchase.js';
 
 const kv = () => { const m = new Map(); return { m, put: async (k, v) => m.set(k, v), get: async (k) => m.get(k) ?? null }; };
-const mkEnv = () => ({ GUILD_ID: 'g1', ADMIN_USER_ID: 'admin1', AGREED_ROLE_ID: 'r-a', BUYER_ROLE_ID: 'r-b', GET_IT_CHANNEL_ID: 'c1', DISCORD_TOKEN: 't', STRIPE_WEBHOOK_SECRET: 'whsec_x', AGREEMENTS: kv() });
+const mkEnv = () => ({ ONE_TIME_CENTS: '1500', GUILD_ID: 'g1', ADMIN_USER_ID: 'admin1', AGREED_ROLE_ID: 'r-a', BUYER_ROLE_ID: 'r-b', GET_IT_CHANNEL_ID: 'c1', DISCORD_TOKEN: 't', STRIPE_WEBHOOK_SECRET: 'whsec_x', AGREEMENTS: kv() });
 const fetchLog = (log, ok = true) => async (u, i) => { log.push([i.method, u]); return { ok, status: ok ? 204 : 403 }; };
-const paid = (id = 'cs_test_abcdefghij1', pi = 'pi_1') => ({ type: 'checkout.session.completed', data: { object: { id, payment_status: 'paid', payment_intent: pi, customer_details: { email: 'Buyer@Example.com' } } } });
+const paid = (id = 'cs_test_abcdefghij1', pi = 'pi_1') => ({ type: 'checkout.session.completed', data: { object: { id, mode: 'payment', amount_subtotal: 1500, currency: 'usd', payment_status: 'paid', payment_intent: pi, customer_details: { email: 'Buyer@Example.com' } } } });
 
 test('code format and normalising', () => {
   assert.match(makeCode(), /^VOID-[A-Z2-9]{4}-[A-Z2-9]{4}$/);
@@ -101,4 +101,11 @@ test('older purchase without an id gets one the first time, then keeps it', asyn
   delete rec.uid; env.AGREEMENTS.m.set(k, JSON.stringify(rec));
   const a = await codeForSession('cs_test_abcdefghij1', env), b = await codeForSession('cs_test_abcdefghij1', env);
   assert.equal(a.key, b.key); assert.ok(JSON.parse(env.AGREEMENTS.m.get(k)).uid);
+});
+test('only the $15 product makes a permanent key', async () => {
+  const sell = async (more, extra = {}) => { const e = { ...mkEnv(), ...extra }, p = paid(); Object.assign(p.data.object, more); return handleStripeEvent(p, e); };
+  for (const more of [{ amount_subtotal: 700 }, { amount_subtotal: undefined }, { currency: 'eur' }, { mode: 'setup' }]) assert.match(await sell(more), /^ignored/, JSON.stringify(more));
+  assert.match(await sell({}, { ONE_TIME_CENTS: undefined }), /^ignored/); assert.match(await sell({}, { ONE_TIME_CENTS: '0' }), /^ignored/);
+  assert.match(await sell({ amount_total: 750 }), /^created/, 'a coupon is fine');
+  assert.match(await sell({ currency: 'eur', amount_subtotal: 1421, currency_conversion: { amount_subtotal: 1500, source_currency: 'usd' } }), /^created/, 'paid in euros');
 });

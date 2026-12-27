@@ -4,6 +4,8 @@ const API = 'https://discord.com/api/v10';
 const FLAG_EPHEMERAL = 64;
 import { signKey, KINDS } from './license.js';
 import { handleStripeEvent, verifyStripeSignature, codeForSession, claimCode, lookupByEmail } from './purchase.js';
+import { renewPass } from './monthly.js';
+import { ownerPage } from './owner.js';
 import { GW, handleGiveawayButton, handleGiveawayCommand, runDue } from './giveaway.js';
 export const IDS = { agree: 'void:agree', payLink: 'void:paylink', key: 'void:key' };
 
@@ -118,6 +120,13 @@ export default {
       const r = await codeForSession(url.searchParams.get('session_id'), env);
       return new Response(JSON.stringify(r), { status: r.status === 'bad-request' ? 400 : 200, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...cors } });
     }
+    if (url.pathname === '/pass' && request.method === 'POST') {      // the Journal's daily check. Any page may ask: the key itself is the proof
+      const headers = { 'content-type': 'application/json', 'cache-control': 'no-store', 'access-control-allow-origin': '*' };
+      if (Number(request.headers.get('content-length')) > 1000) return new Response('{"error":"too long"}', { status: 413, headers });
+      try { const r = await renewPass(await request.text(), env); return new Response(JSON.stringify(r.body), { status: r.status, headers }); }
+      catch (e) { console.error('pass error', e.message); return new Response('{"error":"try later"}', { status: 503, headers }); }
+    }
+    if (url.pathname === '/owner' || url.pathname.startsWith('/owner/')) return ownerPage(request, env, url.pathname);
     if (url.pathname === '/stripe' && request.method === 'POST') {
       const body = await request.text();
       if (!(await verifyStripeSignature(request.headers.get('stripe-signature'), body, env.STRIPE_WEBHOOK_SECRET))) return new Response('Bad signature', { status: 400 });

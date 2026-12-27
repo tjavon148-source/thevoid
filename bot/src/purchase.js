@@ -1,6 +1,7 @@
 // Stripe purchases -> short purchase codes -> Discord Buyer role. Codes live in KV (binding AGREEMENTS, keys prefixed).
 // Flow: Stripe webhook makes a code, the thank-you page shows it, the buyer runs /claim <code> in Discord.
 import { signKey } from './license.js';
+import { handleMonthlyEvent, monthlyForSession, monthlyByEmail } from './monthly.js';
 const API = 'https://discord.com/api/v10';
 const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';   // no 0/O/1/I/L
 const enc = new TextEncoder();
@@ -45,8 +46,13 @@ async function newUniqueCode(kv) {
 // Stripe webhook events we act on. Returns a short string for logs/tests.
 export async function handleStripeEvent(event, env, fetchFn = fetch, now = () => Date.now()) {
   const kv = env.AGREEMENTS, o = event.data?.object || {};
+  const monthly = await handleMonthlyEvent(event, env, fetchFn, now);
+  if (monthly) return monthly;
   if (event.type === 'checkout.session.completed') {
     if (o.payment_status !== 'paid') return 'ignored: not paid';
+    // Only The Void's one-time price makes a permanent key, whatever else is ever sold on this Stripe account. Before discounts, so a coupon still works.
+    const price = o.currency_conversion ? { cents: o.currency_conversion.amount_subtotal, in: o.currency_conversion.source_currency } : { cents: o.amount_subtotal, in: o.currency };      // someone abroad may pay in their own money
+    if (o.mode !== 'payment' || price.in !== 'usd' || !Number(env.ONE_TIME_CENTS) || price.cents !== Number(env.ONE_TIME_CENTS)) return 'ignored: another product';
     if (await kv.get(`session:${o.id}`)) return 'duplicate';
     const code = await newUniqueCode(kv);
     const email = (o.customer_details?.email || o.customer_email || '').toLowerCase();
@@ -75,7 +81,7 @@ export async function handleStripeEvent(event, env, fetchFn = fetch, now = () =>
 export async function codeForSession(sessionId, env) {
   if (!/^cs_(test|live)_[A-Za-z0-9]{10,}$/.test(sessionId || '')) return { status: 'bad-request' };
   const code = await env.AGREEMENTS.get(`session:${sessionId}`);
-  if (!code) return { status: 'pending' };
+  if (!code) return (await monthlyForSession(sessionId, env)) || { status: 'pending' };
   const rec = await getJson(env.AGREEMENTS, `purchase:${code}`);
   if (!rec) return { status: 'pending' };
   if (rec.status === 'revoked') return { status: 'revoked' };
@@ -106,8 +112,8 @@ export async function claimCode(raw, userId, env, fetchFn = fetch, now = () => D
 
 // /purchase (owner): find a code by buyer email, for people who lost theirs.
 export async function lookupByEmail(email, env) {
-  const code = await env.AGREEMENTS.get(`email:${String(email || '').trim().toLowerCase()}`);
-  if (!code) return 'No purchase found for that email.';
+  const who = String(email || '').trim().toLowerCase(), monthly = await monthlyByEmail(who, env), code = await env.AGREEMENTS.get(`email:${who}`);
+  if (!code) return monthly || 'No purchase found for that email.';
   const rec = await getJson(env.AGREEMENTS, `purchase:${code}`);
-  return `Code \`${code}\` is **${rec?.status || 'unknown'}**${rec?.claimedBy ? ` (claimed by <@${rec.claimedBy}>)` : ''}. Send it to them privately.`;
+  return `Code \`${code}\` is **${rec?.status || 'unknown'}**${rec?.claimedBy ? ` (claimed by <@${rec.claimedBy}>)` : ''}. Send it to them privately.${monthly ? `\n${monthly}` : ''}`;
 }

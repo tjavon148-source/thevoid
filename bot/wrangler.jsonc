@@ -15,6 +15,9 @@
     "CLAIM_CHANNEL_ID": "1574647163064160366",
     "PAYMENT_LINK_URL": "https://buy.stripe.com/aFafZgfVj79r5Jq0zffw400",
     "PRICE_LABEL": "$15",
+    "ONE_TIME_CENTS": "1500",
+    "MONTHLY_PRICE_ID": "price_1Ur4u6CQeuLP0yU12a7Bq89q",
+    "YEARLY_PRICE_ID": "price_1Ur4ulCQeuLP0yU1AKnqYaIQ",
     "AGREEMENT_VERSION": "2026-11-23"
   }
 }
